@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     frontend_origins: Annotated[list[str], NoDecode] = [
         "http://localhost:3000", "http://127.0.0.1:3000",
         "http://localhost:5173", "http://127.0.0.1:5173",
+        "https://maritime-x4-d-eight.vercel.app",
     ]
     model_artifact_root: Path = PROJECT_ROOT / "backend" / "model_artifacts"
     data_root: Path = PROJECT_ROOT / "backend" / "data"
