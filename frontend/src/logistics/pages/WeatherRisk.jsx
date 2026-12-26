@@ -167,8 +167,8 @@ export default function WeatherRisk() {
   const [approved, setApproved] = useState(false);
   const [advancedTab, setAdvancedTab] = useState('ROUTE_ANALYSIS');
 
-  const [customCenter, setCustomCenter] = useState([88, 7.8]);
-  const [customZoom, setCustomZoom] = useState(5.4);
+  const customCenter = WEATHER_HAZARD.center;
+  const customZoom = 5.4;
   const [customPitch] = useState(45);
   const [customBearing] = useState(15);
   const [cameraTrigger, setCameraTrigger] = useState(0);
@@ -415,8 +415,6 @@ export default function WeatherRisk() {
     setSelectedVesselId(vessel.id);
     const sharedVessel = vessels.find(item => normalizeVesselId(item.id) === normalizeVesselId(vessel.id));
     if (sharedVessel) setSharedSelectedVesselId(sharedVessel.id);
-    setCustomCenter([vessel.lon, vessel.lat]);
-    setCustomZoom(6.4);
     setCameraTrigger(value => value + 1);
     exitSimulation();
   };
@@ -503,6 +501,13 @@ export default function WeatherRisk() {
       mapOverlays={(
         <>
           <div className="absolute right-3 top-3 pointer-events-auto font-mono">
+            <button
+              type="button"
+              onClick={() => setCameraTrigger(value => value + 1)}
+              className="mb-2 ml-auto block rounded-lg border border-amber-500/60 bg-[#070D1E]/95 px-3 py-2 text-[9px] font-black uppercase tracking-wider text-amber-300 shadow-xl hover:bg-amber-500/15"
+            >
+              Focus weather region
+            </button>
             <button
               type="button"
               onClick={() => setMapOptionsOpen(open => !open)}

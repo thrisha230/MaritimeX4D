@@ -462,6 +462,28 @@ export default function RealMaritimeMap({
   useEffect(() => {
     if (!map.current || !isMapLoaded || !customCenter) return;
     try {
+      if (mode === 'weather') {
+        const bounds = new maplibregl.LngLatBounds();
+        // Include the complete storm envelope at both ends of the forecast.
+        // This keeps the risk region visible even when a vessel's route is distant.
+        for (const hour of [0, 48]) {
+          const forecast = buildForecastWeatherData(hour);
+          forecast.overlays.features.forEach(({ geometry }) => {
+            const coordinates = geometry.type === 'Polygon' ? geometry.coordinates.flat() : geometry.coordinates;
+            coordinates.forEach(point => bounds.extend(point));
+          });
+        }
+        const { clientWidth, clientHeight } = map.current.getContainer();
+        const padding = Math.max(12, Math.min(70, Math.floor(Math.min(clientWidth, clientHeight) * 0.1)));
+        map.current.fitBounds(bounds, {
+          padding,
+          maxZoom: 6.8,
+          pitch: customPitch ?? 45,
+          bearing: customBearing ?? 15,
+          duration: 1000,
+        });
+        return;
+      }
       map.current.flyTo({
         center: customCenter,
         zoom: customZoom !== null && customZoom !== undefined ? customZoom : map.current.getZoom(),
@@ -474,7 +496,7 @@ export default function RealMaritimeMap({
     } catch (err) {
       console.warn('Map flyTo animation failed:', err);
     }
-  }, [customCenter, customZoom, customPitch, customBearing, cameraTrigger, isMapLoaded]);
+  }, [customCenter, customZoom, customPitch, customBearing, cameraTrigger, isMapLoaded, mode]);
 
   // 1. Initialize MapLibre GL Map
   useEffect(() => {
@@ -3766,6 +3788,7 @@ export default function RealMaritimeMap({
   useEffect(() => {
     if (!map.current || !activeVessel || !isMapLoaded) return;
     if (mode === 'collision' && isManeuverEngaged) return;
+    if (mode === 'weather') return;
     if (mode !== 'congestion' && mode !== 'turnaround') {
       const centerLon = (liveVesselTracking && liveVesselTracking.lon !== undefined) ? liveVesselTracking.lon : activeVessel.lon;
       const centerLat = (liveVesselTracking && liveVesselTracking.lat !== undefined) ? liveVesselTracking.lat : activeVessel.lat;
@@ -3779,12 +3802,12 @@ export default function RealMaritimeMap({
       ];
       const visibleRoute = (routeCoordinates.length ? routeCoordinates : vesselRouteCoordinates)
         .filter(point => Array.isArray(point) && point.length >= 2 && point.every(value => Number.isFinite(Number(value))));
-      if (['eta', 'delay', 'weather'].includes(mode) && visibleRoute.length > 1) {
+      if (['eta', 'delay'].includes(mode) && visibleRoute.length > 1) {
         const bounds = new maplibregl.LngLatBounds();
         visibleRoute.forEach(point => bounds.extend([Number(point[0]), Number(point[1])]));
         map.current.fitBounds(bounds, {
-          padding: mode === 'weather' ? 70 : 85,
-          maxZoom: mode === 'weather' ? 6.8 : 8.5,
+          padding: 85,
+          maxZoom: 8.5,
           duration: 1000,
         });
         return;
