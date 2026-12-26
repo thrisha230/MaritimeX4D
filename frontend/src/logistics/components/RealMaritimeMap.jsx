@@ -152,7 +152,7 @@ const collisionRouteArrowImage = () => {
   return { width, height, data };
 };
 
-export const buildForecastWeatherData = (forecastHours = 0) => {
+const buildForecastWeatherData = (forecastHours = 0) => {
   const hours = Math.max(0, Math.min(48, Number(forecastHours) || 0));
   const center = [88 + hours * 0.035, 8.5 - hours * 0.018];
   const intensity = 1 - hours * 0.0035;
@@ -319,8 +319,7 @@ export default function RealMaritimeMap({
   focusSelectedVesselOnly = false,
   showRouteWeatherRisks = false,
   showRouteLegendRibbon = true,
-  showRouteBadges = true,
-  onMapReady
+  showRouteBadges = true
 }) {
   const mapContainer = useRef(null);
   const map = useRef(null);
@@ -514,6 +513,14 @@ export default function RealMaritimeMap({
           }
         },
         layers: [
+          {
+            id: 'base-dark',
+            type: 'raster',
+            source: 'carto-dark',
+            minzoom: 0,
+            maxzoom: 19,
+            layout: { visibility: mode === 'weather' ? 'visible' : 'none' }
+          },
           {
             id: 'base-satellite',
             type: 'raster',
@@ -1529,7 +1536,6 @@ export default function RealMaritimeMap({
       });
 
       setIsMapLoaded(true);
-      onMapReady?.();
       if (map.current) {
         map.current.resize();
       }
