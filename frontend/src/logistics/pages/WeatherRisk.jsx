@@ -5,7 +5,7 @@ import {
   CloudRain, Eye, Fuel, Gauge, Layers, Pause, Play, RotateCcw,
   ShieldAlert, ShieldCheck, Sparkles, Wind, Waves,
 } from 'lucide-react';
-import RealMaritimeMap from '../components/RealMaritimeMap';
+import WeatherMap from '../components/weather/WeatherMap';
 import MaritimePageLayout from '../components/shared/MaritimePageLayout';
 import VesselTrackingPanel from '../components/shared/VesselTrackingPanel';
 import KpiStrip from '../components/shared/KpiStrip';
@@ -467,8 +467,9 @@ export default function WeatherRisk() {
         />
       )}
       mapContent={(
-        <RealMaritimeMap
+        <WeatherMap
           mode="weather"
+          mapLayers={mapLayers}
           height="100%"
           overrideVessels={weatherVessels}
           showControls={false}
