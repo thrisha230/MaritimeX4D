@@ -6,6 +6,7 @@ import {
   Compass, CheckCircle2, Lock, X
 } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE, storedToken } from '../../services/authApi';
 
 export default function VesselControlModal({
   vessel,
@@ -110,13 +111,14 @@ export default function VesselControlModal({
 
       // Attempt live backend call
       try {
+        const token = storedToken();
         await axios.post(
-          `/api/v1/logistics/vessels/${vessel.id}/control`,
+          `${API_BASE}/logistics/vessels/${vessel.id}/control`,
           { command, speed: newSpeed },
           {
             headers: {
-              ...(localStorage.getItem('maritimex_access_token') || localStorage.getItem('access_token')
-                ? { Authorization: `Bearer ${localStorage.getItem('maritimex_access_token') || localStorage.getItem('access_token')}` }
+              ...(token
+                ? { Authorization: `Bearer ${token}` }
                 : {}),
             },
           }

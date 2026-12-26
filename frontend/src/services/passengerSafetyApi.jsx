@@ -1,4 +1,4 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
+import { API_BASE, storedToken } from './authApi';
 
 export class PassengerSafetyApiError extends Error {
   constructor(message, status, details) {
@@ -10,9 +10,7 @@ export class PassengerSafetyApiError extends Error {
 }
 
 async function request(path, { method = 'GET', body, signal, isFormData = false, cache } = {}) {
-  const token = typeof window === 'undefined'
-    ? null
-    : (localStorage.getItem('maritimex_access_token') || localStorage.getItem('access_token'));
+  const token = storedToken();
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
   if (!isFormData) {
     headers['Content-Type'] = 'application/json';
@@ -37,9 +35,7 @@ async function request(path, { method = 'GET', body, signal, isFormData = false,
 }
 
 async function requestBlob(path, signal) {
-  const token = typeof window === 'undefined'
-    ? null
-    : (localStorage.getItem('maritimex_access_token') || localStorage.getItem('access_token'));
+  const token = storedToken();
   const response = await fetch(`${API_BASE}${path}`, {
     signal,
     cache: 'no-store',

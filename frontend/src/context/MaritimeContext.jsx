@@ -9,6 +9,7 @@ import {
   computeCorridorDistanceNm
 } from '../utils/maritimeGeo';
 import logisticsApi from '../services/logisticsApi';
+import { API_BASE } from '../services/authApi';
 
 // ── 10 Real Commercial Ports with Authentic Coordinates ─────────────────────
 export const REAL_PORTS = [
@@ -1728,8 +1729,8 @@ export function MaritimeProvider({ children }) {
 
     const connectWS = () => {
       try {
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsUrl = `${protocol}//${window.location.host}/api/v1/ws/logistics`;
+        const wsUrl = new URL(`${API_BASE}/ws/logistics`, window.location.origin);
+        wsUrl.protocol = wsUrl.protocol === 'https:' ? 'wss:' : 'ws:';
         ws = new WebSocket(wsUrl);
         ws.onopen = () => {
           setAisStatus(prev => ({ ...prev, isConnected: true, statusText: 'PLATFORM STREAM CONNECTED' }));

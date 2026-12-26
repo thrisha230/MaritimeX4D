@@ -8,10 +8,10 @@ alembic>=1.14,<2
 python-jose[cryptography]>=3.3,<4
 python-multipart>=0.0.20,<1
 pandas>=2.2,<4
-numpy>=2.0,<3
-scikit-learn>=1.5,<2
+numpy==2.5.4
+scikit-learn==1.9.1
 catboost>=1.2,<2
-joblib>=1.4,<2
+joblib==1.6.0
 Pillow>=11,<13
 ultralytics>=8.3,<9
 httpx>=0.28,<1

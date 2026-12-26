@@ -1,9 +1,10 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
 const TOKEN_KEY = 'maritimex_access_token';
 const SESSION_VERSION_KEY = 'maritimex_auth_version';
 const SESSION_VERSION = '2';
 
-function storedToken() {
+export function storedToken() {
+  if (typeof window === 'undefined') return null;
   // Remove the former cross-browser-session token so the login gate is shown
   // after this authentication update instead of silently restoring old access.
   localStorage.removeItem(TOKEN_KEY);

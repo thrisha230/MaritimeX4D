@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import logging
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -161,6 +162,7 @@ def _load_artifact_cached(task: str, signature: tuple) -> LoadedArtifact:
         else:
             model = joblib.load(model_path)
     except Exception as exc:
+        logging.getLogger(__name__).exception("Could not deserialize logistics model %s", task)
         raise ArtifactUnavailableError(f"Model artifact for {task} could not be deserialized") from exc
     if model.__class__.__name__ != expected["algorithm"]:
         raise ArtifactUnavailableError("Serialized model class does not match declared algorithm")

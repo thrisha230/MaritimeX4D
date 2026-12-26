@@ -15,7 +15,7 @@ router = APIRouter(tags=["health"])
 def health() -> dict:
     settings = get_settings()
     db_state, db_detail = database_status()
-    logistics_tasks = ("eta", "historical_delay", "congestion")
+    logistics_tasks = ("eta", "historical_delay", "congestion", "weather_risk")
     safety_tasks = ("person_detection", "fire_smoke", "life_jacket", "safety_risk")
     return {
         "api": "ok", "version": settings.app_version, "environment": settings.environment,

@@ -1,4 +1,4 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
+import { API_BASE, storedToken } from './authApi';
 
 export class LogisticsApiError extends Error {
   constructor(message, status, details) {
@@ -10,9 +10,7 @@ export class LogisticsApiError extends Error {
 }
 
 async function request(path, { method = 'GET', body, signal, cache } = {}) {
-  const token = typeof window === 'undefined'
-    ? null
-    : (localStorage.getItem('maritimex_access_token') || localStorage.getItem('access_token'));
+  const token = storedToken();
   const response = await fetch(`${API_BASE}${path}`, {
     method,
     signal,
