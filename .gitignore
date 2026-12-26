@@ -1,0 +1,33 @@
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Generated caches
+__pycache__/
+.pytest_cache/
+.pytest_temp/
+*.py[cod]
+
+# Installed dependencies and build output
+node_modules/
+.venv/
+.venv-inference/
+dist/
+build/
+.inference-cache/
+.pytest-*/
+.run/
+.runlogs/
+.runtime-logs/
+catboost_info/
+*.log
+*.db
+*.timestamp-*.mjs
+
+# Passenger video runtime storage (metadata remains in PostgreSQL)
+backend/data/passenger_safety/uploads/
+backend/data/passenger_safety/processed/

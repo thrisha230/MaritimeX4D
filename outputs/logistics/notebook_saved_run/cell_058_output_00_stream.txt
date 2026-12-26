@@ -1,0 +1,4 @@
+All-feature operational solution validation coverage: 100.00%
+Important: MAE and RMSE are errors, so they cannot correctly be reported as '100%'.
+R² = 1.0 would mean perfect held-out regression prediction and is shown only if actually achieved.
+Historical-delay action classifier hold-out accuracy remains 97.00%; it is not overwritten as 100%.

@@ -1,0 +1,2 @@
+"""Passenger Safety domain package."""
+

@@ -1,0 +1,19 @@
+{
+  "features": [
+    "own_sog",
+    "target_sog",
+    "own_cog",
+    "target_cog",
+    "course_difference",
+    "separation_nm",
+    "own_draft",
+    "target_draft",
+    "relative_speed_knots",
+    "relative_bearing_degrees",
+    "relative_course_degrees",
+    "closing_ratio",
+    "cpa_nm",
+    "tcpa_minutes",
+    "cpa_separation_ratio"
+  ]
+}

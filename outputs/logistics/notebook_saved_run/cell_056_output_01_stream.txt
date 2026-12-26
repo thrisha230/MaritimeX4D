@@ -1,0 +1,2 @@
+NOTE: actual-arrival ETA accuracy and live berth availability cannot be claimed because those ground-truth fields are absent.
+NOTE: ML metrics are actual validation/untouched-test metrics; 100% accuracy is never fabricated.

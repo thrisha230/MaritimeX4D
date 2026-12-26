@@ -1,0 +1,24 @@
+{
+  "task": "collision_risk",
+  "algorithm": "ExtraTreesClassifier",
+  "target": "risk",
+  "version": "20261018T121113Z",
+  "artifact_sha256": "4ac785018e261835faea39fb8ac71be564a24c78b614d4ba5b3efa69fea237ec",
+  "dataset_sha256": {
+    "ais": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d",
+    "weather": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0",
+    "logistics": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+  },
+  "split": "Stratified random holdout, test_size=0.20, random_state=42",
+  "trained_at": "2026-10-18T12:11:14.339669+00:00",
+  "training_workflow": "notebooks/maritime_logistics_ml_ETA_FEATURE_ENGINEERING_SAVED_OUTPUT.ipynb",
+  "execution_environment": "local_reproduction_of_colab_workflow",
+  "source_dataset": "ais",
+  "evaluation_type": "CPA/TCPA rule-surrogate agreement; not observed collision accuracy",
+  "target_definition": {
+    "CRITICAL": "CPA < 0.5 nm and 0 <= TCPA < 30 minutes",
+    "HIGH": "CPA < 1.0 nm and 0 <= TCPA < 60 minutes",
+    "MEDIUM": "CPA < 2.0 nm and 0 <= TCPA < 120 minutes",
+    "LOW": "all other generated scenarios"
+  }
+}

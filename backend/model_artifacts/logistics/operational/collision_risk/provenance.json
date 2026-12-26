@@ -1,0 +1,20 @@
+{
+  "source_output": {
+    "path": "outputs/logistics/collision_risk/output.json",
+    "sha256": "66f0dc0ed710baf3d312abef4bd5b9d94131b9bccd192a80ec8ce5e9794671bf"
+  },
+  "datasets": {
+    "ais": {
+      "path": "backend/data/logistics/raw/dataset1_AIS_vessel_movement_complete-3.csv",
+      "sha256": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d"
+    },
+    "weather": {
+      "path": "backend/data/logistics/raw/dataset2_ICOADS_marine_weather_complete-1.csv",
+      "sha256": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0"
+    },
+    "logistics": {
+      "path": "backend/data/logistics/raw/dataset3_custom_maritime_logistics_complete-1.csv",
+      "sha256": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+    }
+  }
+}

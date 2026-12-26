@@ -1,0 +1,73 @@
+{
+  "domain": "logistics",
+  "generated_at": "2026-10-07T14:38:36.869499+00:00",
+  "feature_count": 11,
+  "features": {
+    "eta": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/eta/output.json",
+      "csv": "outputs/logistics/eta/output.csv",
+      "output": "outputs/logistics/eta/output.json"
+    },
+    "historical_delay": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/historical_delay/output.json",
+      "csv": "outputs/logistics/historical_delay/output.csv",
+      "output": "outputs/logistics/historical_delay/output.json"
+    },
+    "congestion": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/congestion/output.json",
+      "csv": "outputs/logistics/congestion/output.csv",
+      "output": "outputs/logistics/congestion/output.json"
+    },
+    "delay_action": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/delay_action/output.json",
+      "csv": "outputs/logistics/delay_action/output.csv",
+      "output": "outputs/logistics/delay_action/output.json"
+    },
+    "berth_allocation": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/berth_allocation/output.json",
+      "csv": "outputs/logistics/berth_allocation/output.csv",
+      "output": "outputs/logistics/berth_allocation/output.json"
+    },
+    "collision_risk": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/collision_risk/output.json",
+      "csv": "outputs/logistics/collision_risk/output.csv",
+      "output": "outputs/logistics/collision_risk/output.json"
+    },
+    "collision_avoidance": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/collision_avoidance/output.json",
+      "csv": "outputs/logistics/collision_avoidance/output.csv",
+      "output": "outputs/logistics/collision_avoidance/output.json"
+    },
+    "decision_support": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/decision_support/output.json",
+      "csv": "outputs/logistics/decision_support/output.csv",
+      "output": "outputs/logistics/decision_support/output.json"
+    },
+    "shortest_route": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/shortest_route/output.json",
+      "csv": "outputs/logistics/shortest_route/output.csv",
+      "output": "outputs/logistics/shortest_route/output.json"
+    },
+    "safest_route": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/safest_route/output.json",
+      "csv": "outputs/logistics/safest_route/output.csv",
+      "output": "outputs/logistics/safest_route/output.json"
+    },
+    "best_route": {
+      "status": "AVAILABLE",
+      "json": "outputs/logistics/best_route/output.json",
+      "csv": "outputs/logistics/best_route/output.csv",
+      "output": "outputs/logistics/best_route/output.json"
+    }
+  }
+}

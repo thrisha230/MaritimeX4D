@@ -1,0 +1,10 @@
+{
+  "mae_hours": 6.171762278154244,
+  "rmse_hours": 7.116608421791317,
+  "r2": -0.006032532277950642,
+  "within_10_hours_rate": 0.8228460793804453,
+  "tolerance_hours": 10.0,
+  "artifact_sha256": "1ec24ba4b3b2079613fa4ed5cefc3e767e922e9712f157d003175f3c5974640c",
+  "model_version": "20261018T115441Z",
+  "test_rows": 1033
+}

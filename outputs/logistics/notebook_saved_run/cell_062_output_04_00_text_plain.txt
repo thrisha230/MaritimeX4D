@@ -1,0 +1,4 @@
+           Algorithm  Accuracy %  Weighted F1 %
+            CatBoost        99.6        99.6000
+          ExtraTrees        98.9        98.8878
+HistGradientBoosting        99.7        99.7006

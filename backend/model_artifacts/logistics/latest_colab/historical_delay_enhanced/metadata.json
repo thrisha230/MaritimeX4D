@@ -1,0 +1,17 @@
+{
+  "task": "historical_delay_enhanced",
+  "algorithm": "ExtraTreesRegressor",
+  "target": "historical_avg_delay_hours",
+  "version": "20261018T115441Z",
+  "artifact_sha256": "1ec24ba4b3b2079613fa4ed5cefc3e767e922e9712f157d003175f3c5974640c",
+  "dataset_sha256": {
+    "ais": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d",
+    "weather": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0",
+    "logistics": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+  },
+  "split": "GroupShuffleSplit by MMSI, test_size=0.20, random_state=42",
+  "trained_at": "2026-10-18T11:54:47.013504+00:00",
+  "training_workflow": "notebooks/maritime_logistics_ml_ETA_FEATURE_ENGINEERING_SAVED_OUTPUT.ipynb",
+  "execution_environment": "local_reproduction_of_colab_workflow",
+  "source_dataset": "logistics"
+}

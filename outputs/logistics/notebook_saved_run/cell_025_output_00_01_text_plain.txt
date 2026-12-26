@@ -1,0 +1,4 @@
+    port predicted_congestion_class  ...  queue_wait_hours  berth_occupancy_pct
+0  Dubai                       High  ...              21.6                98.66
+
+[1 rows x 5 columns]

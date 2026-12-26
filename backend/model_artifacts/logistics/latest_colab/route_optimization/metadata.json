@@ -1,0 +1,17 @@
+{
+  "task": "route_optimization",
+  "algorithm": "HistGradientBoostingRegressor",
+  "target": "planned_transit_hours",
+  "version": "20261018T125821Z",
+  "artifact_sha256": "bb658eb548b6eecaf145816380cc6fff4d3ccbce947468a2e273b1ca5d257f7e",
+  "dataset_sha256": {
+    "ais": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d",
+    "weather": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0",
+    "logistics": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+  },
+  "split": "GroupShuffleSplit by MMSI, test_size=0.20, random_state=42",
+  "trained_at": "2026-10-18T12:58:21.462790+00:00",
+  "training_workflow": "notebooks/maritime_logistics_ml_ETA_FEATURE_ENGINEERING_SAVED_OUTPUT.ipynb",
+  "execution_environment": "local_reproduction_of_colab_workflow",
+  "source_dataset": "logistics"
+}

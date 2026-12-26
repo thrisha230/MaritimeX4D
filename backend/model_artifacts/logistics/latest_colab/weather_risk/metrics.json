@@ -1,0 +1,36 @@
+{
+  "accuracy": 0.9942028985507246,
+  "macro_precision": 0.9925411011806246,
+  "macro_recall": 0.9925411011806246,
+  "macro_f1": 0.9925411011806246,
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "confusion_matrix": [
+    [
+      21,
+      0,
+      0
+    ],
+    [
+      0,
+      852,
+      3
+    ],
+    [
+      0,
+      3,
+      156
+    ]
+  ],
+  "class_distribution": {
+    "High": 21,
+    "Low": 855,
+    "Medium": 159
+  },
+  "artifact_sha256": "32128b7aa8b2baf04cc967993c1751a7bc092883338f746f9140e28ce433b67a",
+  "model_version": "20261018T125530Z",
+  "test_rows": 1035
+}

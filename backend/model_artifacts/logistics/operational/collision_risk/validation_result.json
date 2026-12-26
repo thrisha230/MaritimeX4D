@@ -1,0 +1,11 @@
+{
+  "own_vessel_id": "419000005",
+  "target_vessel_id": "419000001",
+  "separation_nm": 277.50397523504944,
+  "cpa_nm": 277.50397523504944,
+  "tcpa_minutes": -497.46672055123025,
+  "relative_speed_knots": 25.303005816168596,
+  "risk_category": "LOW",
+  "encounter_state": "DIVERGING",
+  "method": "deterministic_cpa_tcpa"
+}

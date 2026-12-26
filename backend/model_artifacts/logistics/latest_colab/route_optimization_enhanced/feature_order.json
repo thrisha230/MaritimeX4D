@@ -1,0 +1,28 @@
+{
+  "features": [
+    "planned_distance_km",
+    "alternative_distance_km",
+    "route_distance_ratio",
+    "waypoint_count",
+    "hazard_load",
+    "hazard_density",
+    "turning_point_count",
+    "channel_width_m",
+    "channel_depth_m",
+    "channel_clearance_ratio",
+    "congestion_pressure",
+    "port_congestion_score",
+    "navigation_complexity_score",
+    "geopolitical_risk_score",
+    "seasonal_route_risk",
+    "ais_mean_sog",
+    "ais_std_sog",
+    "ais_mean_draft",
+    "ais_mean_cargo",
+    "wx_mean_wind",
+    "wx_max_wave",
+    "wx_min_visibility",
+    "wx_mean_pressure",
+    "weather_exposure"
+  ]
+}

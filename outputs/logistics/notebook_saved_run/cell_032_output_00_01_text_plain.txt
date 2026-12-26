@@ -1,0 +1,4 @@
+  Route Type Route ID  Distance km  Duration h  Operational risk
+0   SHORTEST     R017       141.64       11.22             67.49
+1     SAFEST     R027      1901.12      138.39              0.94
+2       BEST     R030       444.80       28.35              0.08

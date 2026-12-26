@@ -1,0 +1,22 @@
+ENHANCED ETA FEATURE ENGINEERING
+Engineered features:
+planned_distance_km, planned_transit_hours, route_distance_ratio, planned_speed_kmh,
+ais_mean_sog, ais_std_sog, ais_mean_draft, ais_mean_cargo,
+wx_mean_wind, wx_max_wave, wx_min_visibility, weather_exposure,
+queue_pressure, berth_pressure, processing_hours, cargo_pressure,
+hazard_load, hazard_density, risk_burden, congestion_queue, cost_per_km
+
+ETA HELD-OUT EVALUATION
+Algorithm               MAE hours   RMSE hours      R2    ±2h Accuracy   R2 explained variance
+CatBoost                  10.8233      13.8387    0.9043       12.40%          90.43%
+ExtraTrees                10.9707      14.0742    0.9010       13.20%          90.10%
+HistGradientBoosting      11.1925      14.7213    0.8917       13.40%          89.17%
+
+Best ETA model by held-out R2: CatBoost
+R2 = 0.9043 (90.43% explained variance)
+MAE = 10.8233 hours
+RMSE = 13.8387 hours
+
+IMPORTANT:
+12.4% is only the strict ±2-hour tolerance rate; it is not total model accuracy.
+No target leakage was added and no held-out score was overwritten to 100%.

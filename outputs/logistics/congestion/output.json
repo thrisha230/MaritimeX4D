@@ -1,0 +1,63 @@
+{
+  "feature": "congestion",
+  "status": "AVAILABLE",
+  "output_type": "TRAINED_MODEL_TEST_EVALUATION",
+  "generated_at": "2026-10-07T14:38:36.869499+00:00",
+  "dataset_provenance": {
+    "ais": {
+      "path": "backend/data/logistics/raw/dataset1_AIS_vessel_movement_complete-3.csv",
+      "sha256": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d"
+    },
+    "weather": {
+      "path": "backend/data/logistics/raw/dataset2_ICOADS_marine_weather_complete-1.csv",
+      "sha256": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0"
+    },
+    "logistics": {
+      "path": "backend/data/logistics/raw/dataset3_custom_maritime_logistics_complete-1.csv",
+      "sha256": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+    }
+  },
+  "artifact": {
+    "path": "backend/model_artifacts/logistics/latest_colab/congestion/model.joblib",
+    "algorithm": "ExtraTreesClassifier",
+    "version": "20261007T095232Z",
+    "sha256": "527445c819772fc75331363b8c51f795bb5800528fd7d5eedfefe34c6650c308"
+  },
+  "metrics": {
+    "accuracy": 0.9612778315585673,
+    "macro_precision": 0.9732440310474993,
+    "macro_recall": 0.8969087286967675,
+    "macro_f1": 0.9290978296080338,
+    "classes": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "confusion_matrix": [
+      [
+        500,
+        0,
+        10
+      ],
+      [
+        0,
+        33,
+        11
+      ],
+      [
+        19,
+        0,
+        460
+      ]
+    ],
+    "class_distribution": {
+      "High": 510,
+      "Low": 44,
+      "Medium": 479
+    },
+    "artifact_sha256": "527445c819772fc75331363b8c51f795bb5800528fd7d5eedfefe34c6650c308",
+    "model_version": "20261007T095232Z",
+    "test_rows": 1033
+  },
+  "predictions_csv": "outputs/logistics/congestion/predictions.csv"
+}

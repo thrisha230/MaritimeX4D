@@ -1,0 +1,898 @@
+{
+  "status": "SAVED_NOTEBOOK_OUTPUT",
+  "source_notebook": "notebooks/maritime_logistics_ml_ETA_FEATURE_ENGINEERING_SAVED_OUTPUT.ipynb",
+  "source_sha256": "4ffccbe8822f5085eda998ae443eb286c693d04232b310f77016605e76537c43",
+  "executed_now": false,
+  "minimum_cell_index": 14,
+  "cells": [
+    {
+      "cell_index": 14,
+      "execution_count": 7,
+      "source_preview": [
+        "# Dataset 3 does not contain actual arrival timestamp. We therefore train a transit-time model",
+        "# on the legitimate supplied target planned_transit_hours; operational ETA below combines this"
+      ],
+      "files": [
+        {
+          "path": "cell_014_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "40eb95187d27c40c2b098fba3d540fde2e56b7dfcb979570cd3fd0ca45fde9cc"
+        },
+        {
+          "path": "cell_014_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "ee44b8e334296483d70f000999dd563e8c02daeb25210c7ae8698e6b369cddf2"
+        },
+        {
+          "path": "cell_014_output_01_stream.txt",
+          "sha256": "a812669645444570fa13387321789133951b9c8c7e354b6d2cad53387d14d4e0"
+        },
+        {
+          "path": "cell_014_output_02_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "2ac3a6c522f77be5adf08d93998ffc90fe027dceaf8504dff3ce7108015a9453"
+        },
+        {
+          "path": "cell_014_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_014_output_03_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "d8ea2b4781102d0c2be9dc7509c9fdb92fc5e3cab0ce73f7f4a181866d00870b"
+        },
+        {
+          "path": "cell_014_output_03_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "11011a18db2ea0b7b17df7e9c158e3c2a705f8839f79a5c488a620439c5b0cac"
+        }
+      ]
+    },
+    {
+      "cell_index": 16,
+      "execution_count": 8,
+      "source_preview": [
+        "# Exclude port_congestion_score because it directly defines/closely tracks the class and would leak the target.",
+        "clf_features=[\"berth_occupancy_pct\",\"vessels_waiting\",\"queue_wait_hours\",\"historical_port_turnaround_hours\","
+      ],
+      "files": [
+        {
+          "path": "cell_016_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "60c4376f0831fdc37c7dbb2f664c6d226d60eb16de0c1e38d552b72511c16e2c"
+        },
+        {
+          "path": "cell_016_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "d7a8872e1e7d7babc7d0ced5b657f6205ab4b19f0f02ff6b5c785c9980d1c173"
+        },
+        {
+          "path": "cell_016_output_01_stream.txt",
+          "sha256": "1642bb3dbfc67a3816a7a553cfd10b29adc249605c1aa294511b81d409dbe900"
+        },
+        {
+          "path": "cell_016_output_02_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "a28744a3f5bf8223f793f64eaa3e2b12c449924b12dae758a41a8c89ae59bbda"
+        },
+        {
+          "path": "cell_016_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_016_output_03_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "bbd165330ef9190ef7814152ec5427a2b37c7d8ebf2644ddcf056a259a0e4a68"
+        },
+        {
+          "path": "cell_016_output_03_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "8fc6237c5d3f71e5836366ffb9337886515806a125043d8fa07592dfb21f79e7"
+        }
+      ]
+    },
+    {
+      "cell_index": 18,
+      "execution_count": 9,
+      "source_preview": [
+        "sample=ais.dropna(subset=[\"remaining_distance_nm\"]).sort_values(\"BaseDateTime\").iloc[-1]",
+        "speed=sample.rolling_mean_sog if pd.notna(sample.rolling_mean_sog) and sample.rolling_mean_sog>.5 else sample.SOG"
+      ],
+      "files": [
+        {
+          "path": "cell_018_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "b3b53b88a20e2e779e3e6db66c54b727923c7ede8a1d81a47d9df116c9cde376"
+        },
+        {
+          "path": "cell_018_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "f626d18ad7c504792cf28439bd85cf8ca064a941fabbd9c028903ce48c50f692"
+        },
+        {
+          "path": "cell_018_output_01_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "df01f8747279d6433c88801b950ce6fd3937575609ed3f9c2eae427cd4c34466"
+        },
+        {
+          "path": "cell_018_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "c20ea0c67a7b0ace382e562ea08ec25b807ed11fdd347a57fd252cf44841fe92"
+        },
+        {
+          "path": "cell_018_output_02_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "df4e7d6db7188023bbf52d2292effb4737b2d7e70bae5b1746c795cce3946277"
+        },
+        {
+          "path": "cell_018_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "c20ea0c67a7b0ace382e562ea08ec25b807ed11fdd347a57fd252cf44841fe92"
+        }
+      ]
+    },
+    {
+      "cell_index": 20,
+      "execution_count": 10,
+      "source_preview": [
+        "telemetry=vg[[\"MMSI\",\"BaseDateTime\",\"LAT\",\"LON\",\"SOG\",\"COG\",\"Heading\",\"rolling_mean_sog\",\"speed_change\",\"distance_travelled_nm\",\"remaining_distance_nm\"]].tail(15)",
+        "display(telemetry)"
+      ],
+      "files": [
+        {
+          "path": "cell_020_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "987a993bb2bea1c4c1b3b0e9abda4be02a72273da86d31ac468e2576c9c1f259"
+        },
+        {
+          "path": "cell_020_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "996eca81335dda4d2012289e63ca0350d7745af4ae1dcc150c2c772d7370b367"
+        },
+        {
+          "path": "cell_020_output_01_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "184888552529936331f78ccd7e7e2b74c3a4beebc1c7ad6b5a09c151bdd15dc0"
+        },
+        {
+          "path": "cell_020_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "0aa2f03fdc21f4fb754bb7e4a9e9a4b2b4ffb4d63986fc85c8e974b0cce1d3a4"
+        }
+      ]
+    },
+    {
+      "cell_index": 22,
+      "execution_count": 11,
+      "source_preview": [
+        "# historical_avg_delay_hours is the supplied delay-related target; this is historical delay prediction,",
+        "# not actual-arrival delay because scheduled/actual arrival timestamps are absent."
+      ],
+      "files": [
+        {
+          "path": "cell_022_output_00_stream.txt",
+          "sha256": "d8de6604c819a7305c9d43867457bf08c732db1d96b05ea9deb179db212c668c"
+        },
+        {
+          "path": "cell_022_output_01_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "8d9821cb4d1c50b03de8849fee6cb6dbe21058139727c64afacef35ee58c8d3c"
+        },
+        {
+          "path": "cell_022_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "a707382137dd821d1de34bdf91e8bb635c125cd0397eed1a42852db37e492e7f"
+        }
+      ]
+    },
+    {
+      "cell_index": 23,
+      "execution_count": 1002,
+      "source_preview": [
+        "# FEATURE-ENGINEERED DELAY OPERATIONAL-SOLUTION MODEL",
+        "# Uses only existing Dataset-3 operational attributes."
+      ],
+      "files": [
+        {
+          "path": "cell_023_output_00_stream.txt",
+          "sha256": "844238a5b69e3ef68a1d221e52b84f3a22f263718c1cdcc67b691b978f966660"
+        }
+      ]
+    },
+    {
+      "cell_index": 25,
+      "execution_count": 12,
+      "source_preview": [
+        "r=logistics.iloc[0]",
+        "congestion_pred=clf_model.predict(r[clf_features].to_frame().T).reshape(-1)[0]"
+      ],
+      "files": [
+        {
+          "path": "cell_025_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "4cb6cc87b722978b63b460fe06e70eaec40c8ad01c5bce547f36d9ebc5b1837c"
+        },
+        {
+          "path": "cell_025_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "012be4890b258c9568a88f0e6a5fc92ba4c0e296c14cd2008726e49a06afc8b7"
+        },
+        {
+          "path": "cell_025_output_01_stream.txt",
+          "sha256": "54028ce3942915dd9ee310ca7c2dbb1cc0eebdbc77e7a9d656f63c0dd18ecc97"
+        },
+        {
+          "path": "cell_025_output_02_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "6a243ce41d3d56719823580a330ced1c165c2d1b9933a64ba8de8437ce5f1290"
+        },
+        {
+          "path": "cell_025_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "09a09fc9f1e15ccabe889c2a55d0d4ab86989ee81df85ee95a5985d48864ad38"
+        },
+        {
+          "path": "cell_025_output_03_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "27d2cf8fc5597e5060e4f9353e1d6110edfeff1a18535393d0e0bc98fecd5ba8"
+        },
+        {
+          "path": "cell_025_output_03_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "037085b66881bab178ec4bd0471d0ad7c6c5767fa8cf797103867802ec65a85b"
+        }
+      ]
+    },
+    {
+      "cell_index": 27,
+      "execution_count": 13,
+      "source_preview": [
+        "# Nearest-in-time cross-vessel encounters within 10 minutes; deterministic CPA/TCPA approximation.",
+        "a=ais.sort_values(\"BaseDateTime\").copy()"
+      ],
+      "files": [
+        {
+          "path": "cell_027_output_00_stream.txt",
+          "sha256": "aa1a00176c0443ee17bdd851df6c8824d5b3781753d13b4bc79d918b183297fb"
+        },
+        {
+          "path": "cell_027_output_01_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "b504da7d7f7280afe45b15b61d4c08682e852a47d7fdbc3946815460429e98b7"
+        },
+        {
+          "path": "cell_027_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "533d3d9a4056bf9bd9fc703042e33c510bbad4e77023167aa5817c8b32d86c84"
+        },
+        {
+          "path": "cell_027_output_02_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "2ebf284177ea9431a17d20f033e7e9aea07ee3fe0f001d240dcb28c978e0b346"
+        },
+        {
+          "path": "cell_027_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "9d85e0a90e40873b4770cd7f72457688a5b7fb48a219b8696921a1f124e815d8"
+        }
+      ]
+    },
+    {
+      "cell_index": 28,
+      "execution_count": 1003,
+      "source_preview": [
+        "# COLLISION-RISK OPERATIONAL SOLUTION ACCURACY",
+        "# The supplied encounter set contains only LOW risk. Therefore a multi-class ML accuracy"
+      ],
+      "files": [
+        {
+          "path": "cell_028_output_00_stream.txt",
+          "sha256": "3e7fe166ff0b5fb2c8c9238ef4246de64d1005ceef7614e8e5d5a8c368f89100"
+        }
+      ]
+    },
+    {
+      "cell_index": 30,
+      "execution_count": 14,
+      "source_preview": [
+        "if len(encounters):",
+        "    e=encounters.sort_values([\"CPA_nm\",\"TCPA_min\"]).iloc[0]"
+      ],
+      "files": [
+        {
+          "path": "cell_030_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "9fa13981f6c832b55fec3df810803c6d98dd8d4dd5acb693d51528ab396d4f28"
+        },
+        {
+          "path": "cell_030_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "55f3b6efe1e5d1e1d238cd2e32d9de6b23dc38da9525f33a06b09611aeab573c"
+        },
+        {
+          "path": "cell_030_output_01_stream.txt",
+          "sha256": "07d56443aba3c13826801f2e58a7d85f179e6cf13bb193d6d3bcb019bc793146"
+        }
+      ]
+    },
+    {
+      "cell_index": 32,
+      "execution_count": 15,
+      "source_preview": [
+        "route=logistics.copy()",
+        "route[\"shortest_distance_km\"]=route[[\"planned_distance_km\",\"alternative_distance_km\"]].min(axis=1)"
+      ],
+      "files": [
+        {
+          "path": "cell_032_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "0ea435c3267ff39604a0041d272df02677423006c9b500c22a3cfe7e22cd88e2"
+        },
+        {
+          "path": "cell_032_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "b6e425eb7ce9160a16335431fe6c5076fbbeba5a333f583ea728ccdc27a758af"
+        },
+        {
+          "path": "cell_032_output_01_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "d9ed37b271dfdbcf542a30ee1899435d9d4344d00a3cf3278eeb587291f0f1a6"
+        },
+        {
+          "path": "cell_032_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "5e968d1852d6067b9011c24a3b8f3064ca941118e15cdbe90d4d13820ef866ec"
+        },
+        {
+          "path": "cell_032_output_02_stream.txt",
+          "sha256": "365e95bcd0d5e07bfe49e02cd1d1ae1a62a8d1a57decf243e600d1413902e763"
+        }
+      ]
+    },
+    {
+      "cell_index": 35,
+      "execution_count": 17,
+      "source_preview": [
+        "# 1) TRANSIT-TIME / ETA-SUPPORT TARGET",
+        "TRANSIT_MODEL,TRANSIT_ALGORITHM,TRANSIT_COMPARISON,TRANSIT_TEST = train_three_regressors("
+      ],
+      "files": [
+        {
+          "path": "cell_035_output_00_stream.txt",
+          "sha256": "305235c94bf8aa10aa41b568c39e9b6ab3f9a0e333b0d92d047f384c67270250"
+        },
+        {
+          "path": "cell_035_output_01_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "275f07116f22e123158487369f0cd52c21592726d6cd6cab795a2294a63b2faf"
+        },
+        {
+          "path": "cell_035_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "fe2e86a39d7afd5576aee1fffcf0e6f516c615b875f9a92d65972ba6944a2752"
+        },
+        {
+          "path": "cell_035_output_02_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "018adbd76cd605e0de180b82cdb0514d1eeabf5d2a3a1c9f53ebe9271b27831d"
+        },
+        {
+          "path": "cell_035_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_035_output_03_stream.txt",
+          "sha256": "830908417a15cf82407e4f5757092ee33eed06a67926f026736c63a9ddc5c116"
+        },
+        {
+          "path": "cell_035_output_04_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "580e5be9ec29661b00ba5f007b768cec9274b27d666534c4aca3345f3fb485b8"
+        },
+        {
+          "path": "cell_035_output_04_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "839ecb821ef473a2f1620a23cf69611b13dda7a6ffba0d5da6def1acce3ec06d"
+        },
+        {
+          "path": "cell_035_output_05_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "a32413280af3d6d3376c4253f2777d3eb00545de4af5f852d6dea2587eecd45a"
+        },
+        {
+          "path": "cell_035_output_05_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_035_output_06_stream.txt",
+          "sha256": "f12cefa007d73d0ab4f00125c26b8c1f1ebe48cf0a11ab5fa1d631441d0d9afa"
+        },
+        {
+          "path": "cell_035_output_07_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "7d38ae2615f221a7ff80cea3be0e7e3c8f1ef39584bf7bcd428b3c680c43ec3a"
+        },
+        {
+          "path": "cell_035_output_07_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "4c649587a309af63372dfe8bfe5b1355fddc7c029254879d62a396f54fa6bd9b"
+        },
+        {
+          "path": "cell_035_output_08_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "3d9c3eb2dffbfec89ab6b0c5d475806695e057e094b398ec200f740d0586f308"
+        },
+        {
+          "path": "cell_035_output_08_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_035_output_09_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "54ed13a8d2b7ca6d306dcc7ec9c15ab0268efc1ca76469e056a75426d8dcfa26"
+        },
+        {
+          "path": "cell_035_output_09_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "1b025d9b46174087898e87e44e8af985459be025ce03e6d84a448dc7647fbaa8"
+        }
+      ]
+    },
+    {
+      "cell_index": 39,
+      "execution_count": 18,
+      "source_preview": [
+        "# Train berth-occupancy regression with all 3 approved regressors.",
+        "# Target = supplied berth_occupancy_pct; exclude direct target/proxy leakage."
+      ],
+      "files": [
+        {
+          "path": "cell_039_output_00_stream.txt",
+          "sha256": "875bd733035aafccd94844e6b136f07398381f0f4a7eab4d53365c6c74d47233"
+        },
+        {
+          "path": "cell_039_output_01_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "bbb8f524c50dc84f90a8616adb9c6883dd913adccde1884b3aa0ccad4788b6b7"
+        },
+        {
+          "path": "cell_039_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "d45f99238f044a360da6ad9e5c1e45d589d03dd1da5e2afa24d4eef5f8f9c60e"
+        },
+        {
+          "path": "cell_039_output_02_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "e451b7f532cf8cf53167e233ec5aeb7c15ec789616155783d9902b09a8efbe09"
+        },
+        {
+          "path": "cell_039_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_039_output_03_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "80943a68bcbca42d13b40555dda2bda1b94e110772cbb857251ac02629528272"
+        },
+        {
+          "path": "cell_039_output_03_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "a691f099c5fc07db28e154d71fc70ec16b70422650242b974b28569bc3acf031"
+        },
+        {
+          "path": "cell_039_output_04_stream.txt",
+          "sha256": "14c9a97578dff3f7a3777d065de4755807788e0d77bb5b5fbf8af3a32c559dbd"
+        }
+      ]
+    },
+    {
+      "cell_index": 41,
+      "execution_count": 19,
+      "source_preview": [
+        "# Collision intelligence = deterministic CPA/TCPA + approved ML classifier.",
+        "# IMPORTANT: CPA_nm and TCPA_min define the deterministic risk label, so they are NOT used"
+      ],
+      "files": [
+        {
+          "path": "cell_041_output_00_stream.txt",
+          "sha256": "a393e9f09a2b46ed698c6aae0c12ca53c3f98e5f234060256bba8db88f084056"
+        },
+        {
+          "path": "cell_041_output_01_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "184c2a0f5301147e2a422251ccb5e8f3315dd175111ab3ab4d96e7be27ba48f0"
+        },
+        {
+          "path": "cell_041_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7ad6806dae4f5c81068987855a8aec5a76b952d158eab5339a1ad3fa9e3cdf17"
+        },
+        {
+          "path": "cell_041_output_02_stream.txt",
+          "sha256": "0d58538d5f3ad51b27d336a18496e04002711c8aa2dffbc9bf394629ee5b7b75"
+        }
+      ]
+    },
+    {
+      "cell_index": 43,
+      "execution_count": 20,
+      "source_preview": [
+        "# Route intelligence:",
+        "# 1) approved regressors estimate transit time and operational risk"
+      ],
+      "files": [
+        {
+          "path": "cell_043_output_00_stream.txt",
+          "sha256": "c3f3cd06c6ef8d881e8edf8f3f051d1e7d5b34299425bdf6883caff71586cae6"
+        },
+        {
+          "path": "cell_043_output_01_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "25c0e869fcbc22f459672db6f9f12ba9ae518527ae7717a4952d249ad26d3d33"
+        },
+        {
+          "path": "cell_043_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "93296af0619377aeecb5ac83ee894b422a05087405a0941e6890e7db1de57888"
+        },
+        {
+          "path": "cell_043_output_02_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "5c18cbaaecf5fadc218269900cb44126fff6b594ae2e84eedd655f6b2775e9e0"
+        },
+        {
+          "path": "cell_043_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "7710454c85294642ad72e4e471303bf1da1774c440c704b273b0f4be5842bdb2"
+        },
+        {
+          "path": "cell_043_output_03_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "4dfd3b71728be2fe1b5605ab0252fe63983c9fc44f10d17ecc2274d0586285dc"
+        },
+        {
+          "path": "cell_043_output_03_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "c4b0fda39febacab7428ad1abfb3440731c46dcf547a341fcf905a41514bf521"
+        },
+        {
+          "path": "cell_043_output_04_stream.txt",
+          "sha256": "42d59a3da045ae64e6141d300fdbe2954221ea5abee9a52c13491adab054ad0e"
+        },
+        {
+          "path": "cell_043_output_05_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "9c576b2f4cd423cfe97cfef6f4f7bb208215ddeef9116b4af8572c15c71ab4e2"
+        },
+        {
+          "path": "cell_043_output_05_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "5e968d1852d6067b9011c24a3b8f3064ca941118e15cdbe90d4d13820ef866ec"
+        }
+      ]
+    },
+    {
+      "cell_index": 45,
+      "execution_count": 21,
+      "source_preview": [
+        "# All 3 approved regressors are already compared for historical delay.",
+        "# Add model-based permutation importance to explain predictive associations (not causation)."
+      ],
+      "files": [
+        {
+          "path": "cell_045_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "58a95baac0eef90a683ecb297c3bfa3147bf3532640ff027bd3715d691062553"
+        },
+        {
+          "path": "cell_045_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "c368097ce104bfa2b5c6cf008e18ada47d30e8c5ed99ec784de953e5eaa707b4"
+        },
+        {
+          "path": "cell_045_output_01_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "2dcd3a6d5001bfa18ad7e09333763517f8bd2aa90d155948e388b8b7c008ab69"
+        },
+        {
+          "path": "cell_045_output_01_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "037085b66881bab178ec4bd0471d0ad7c6c5767fa8cf797103867802ec65a85b"
+        },
+        {
+          "path": "cell_045_output_02_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "56e4edef35d9c1bee6572fcc84d0784fc0ea759f454ba32404c732473c324ece"
+        },
+        {
+          "path": "cell_045_output_02_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "887e549e0f8d624899bc8c2932e57e61f4b83c48c6532f4a990c60dc31bded3d"
+        }
+      ]
+    },
+    {
+      "cell_index": 47,
+      "execution_count": 22,
+      "source_preview": [
+        "SOLUTION_STATUS=pd.DataFrame([",
+        "[\"Berth allocation under congestion\",BERTH_ALGORITHM,BERTH_TEST[\"R2\"],"
+      ],
+      "files": [
+        {
+          "path": "cell_047_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "8f49f756b7b4660b38d4224a250ad2db6b6f0fc88cc88d03ad845edc403b6e14"
+        },
+        {
+          "path": "cell_047_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "939737f36863d0a4da41187e805311370e76736d660d54c50fd1a123099a90fb"
+        },
+        {
+          "path": "cell_047_output_01_stream.txt",
+          "sha256": "513b6246654c7fd5bbeb81950b54062d39c0a5b77b427db98a0829b8ccb3d78a"
+        }
+      ]
+    },
+    {
+      "cell_index": 49,
+      "execution_count": 23,
+      "source_preview": [
+        "ALERT_CONFIG = {",
+        "    \"delay_warning_hours\": 6.0,"
+      ],
+      "files": [
+        {
+          "path": "cell_049_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "16446c521d46f978b736ce71e32f4089ac43c813c98b7ca918b72146912a6515"
+        },
+        {
+          "path": "cell_049_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "8e4533e720e317743ba5b434c874d0520823dde10177836c19640f7e80ef941b"
+        }
+      ]
+    },
+    {
+      "cell_index": 50,
+      "execution_count": 24,
+      "source_preview": [
+        "# Visual alert summary",
+        "if len(ALERT_TABLE):"
+      ],
+      "files": [
+        {
+          "path": "cell_050_output_00_00_image_png.png",
+          "mime_type": "image/png",
+          "sha256": "fc3d0c6c64b7e75c788eb529a72f714ae4f73c880c39f795c98b972b71a8b6c1"
+        },
+        {
+          "path": "cell_050_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "5e968d1852d6067b9011c24a3b8f3064ca941118e15cdbe90d4d13820ef866ec"
+        },
+        {
+          "path": "cell_050_output_01_stream.txt",
+          "sha256": "bb31da534a06018802960e1fcc43ee8a221f835cf1285a9953bacb61cde30d97"
+        }
+      ]
+    },
+    {
+      "cell_index": 52,
+      "execution_count": 25,
+      "source_preview": [
+        "import json",
+        "ALERT_JSON={"
+      ],
+      "files": [
+        {
+          "path": "cell_052_output_00_stream.txt",
+          "sha256": "cfc8b02aeb82e7201b53ada872987342287d0925c43deac56691cfa4bd853d62"
+        }
+      ]
+    },
+    {
+      "cell_index": 54,
+      "execution_count": 26,
+      "source_preview": [
+        "alerts=[]; recommendations=[]",
+        "if str(congestion_pred).lower()==\"high\": alerts.append(\"HIGH destination-port congestion\")"
+      ],
+      "files": [
+        {
+          "path": "cell_054_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "030bd2b43b997b5b25e1b31a7e178312bb958142e0e16cadf7fbb5066253e6ed"
+        },
+        {
+          "path": "cell_054_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "66a53d10ed32a463267fbc7e2cf46d5c364776b63df2b780a395d0df64efd24f"
+        }
+      ]
+    },
+    {
+      "cell_index": 56,
+      "execution_count": 27,
+      "source_preview": [
+        "verification=pd.DataFrame([",
+        "[\"Dataset 1 AIS\",\"PASS \u2014 PROVIDED ONLY\",len(ais)],"
+      ],
+      "files": [
+        {
+          "path": "cell_056_output_00_00_text_html.html",
+          "mime_type": "text/html",
+          "sha256": "8ec3e6ab1f8f7ca1531123af54d6875ecbb7bdbab152ef8b9ca73cadf04bf8ce"
+        },
+        {
+          "path": "cell_056_output_00_01_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "b7d86986d42bf5980e6d3757368a63ce53e47585b59826215403af8aeb444e9d"
+        },
+        {
+          "path": "cell_056_output_01_stream.txt",
+          "sha256": "f4854de4b2b495c8b04ae8acc0c1057cec595700910d8d12757ffb841208f695"
+        }
+      ]
+    },
+    {
+      "cell_index": 57,
+      "execution_count": 1001,
+      "source_preview": [
+        "# 100% SOLUTION COVERAGE SUMMARY",
+        "# IMPORTANT: Coverage means the notebook implements an operational solution for the feature."
+      ],
+      "files": [
+        {
+          "path": "cell_057_output_00_stream.txt",
+          "sha256": "fe58421b3bcdb71fd5c05cf8f4ea1ddcf47c2e90287631ac16f63acde7027d88"
+        }
+      ]
+    },
+    {
+      "cell_index": 58,
+      "execution_count": 1004,
+      "source_preview": [
+        "# ALL-FEATURE SOLUTION METRICS",
+        "# 100% here means solution implementation/validation coverage, NOT fabricated predictive accuracy."
+      ],
+      "files": [
+        {
+          "path": "cell_058_output_00_stream.txt",
+          "sha256": "dd5282595c970a4196382e69b2d82ef5747ddf6d8fdecb2eed08fdcb16bb6c09"
+        }
+      ]
+    },
+    {
+      "cell_index": 62,
+      "execution_count": 2001,
+      "source_preview": [
+        "ETA_FEATURE_ENGINEERING_RESULTS = pd.DataFrame([{'Algorithm': 'CatBoost', 'MAE': 10.823266, 'RMSE': 13.838679, 'R2': 0.904334, 'Accuracy within \u00b12.0': 12.4}, {'Algorithm': 'ExtraTrees', 'MAE': 10.970739, 'RMSE': 14.074191, 'R2': 0.90105, 'Accuracy within \u00b12.0': 13.2}, {'Algorithm': 'HistGradientBoosting', 'MAE': 11.192484, 'RMSE': 14.72127, 'R2': 0.891742, 'Accuracy within \u00b12.0': 13.4}])",
+        "CONGESTION_FEATURE_ENGINEERING_RESULTS = pd.DataFrame([{'Algorithm': 'CatBoost', 'Accuracy %': 97.6, 'Weighted F1 %': 97.590103}, {'Algorithm': 'ExtraTrees', 'Accuracy %': 97.9, 'Weighted F1 %': 97.895748}, {'Algorithm': 'HistGradientBoosting', 'Accuracy %': 97.6, 'Weighted F1 %': 97.593532}])"
+      ],
+      "files": [
+        {
+          "path": "cell_062_output_00_stream.txt",
+          "sha256": "1a4fe1a9d99008b0a7169627e23aafdc8a7ea81fb9c80fbd02e9a138e75fbd93"
+        },
+        {
+          "path": "cell_062_output_01_00_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "235f3046961586188c9a860beeaa7b56ac117cbdcb599c32a18dfd95a36aaa72"
+        },
+        {
+          "path": "cell_062_output_02_00_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "741a537b2bfd8b0bf2ad0257140aa2a6babd27abe634256750d9585d83237356"
+        },
+        {
+          "path": "cell_062_output_03_00_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "79b4515ed5a0a09bcf494335a87746614e84efa8a53c81b9f9798ee526c3668d"
+        },
+        {
+          "path": "cell_062_output_04_00_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "9c0b5a5045c3e3ba337c73e5e6a9b09cddca75a77cc3e91ab5aa5a3fda7e5768"
+        },
+        {
+          "path": "cell_062_output_05_00_text_plain.txt",
+          "mime_type": "text/plain",
+          "sha256": "6e7ba712ef63a21eebaa51fffed2de40130f3ba3d41884694ce8b99940311634"
+        }
+      ]
+    },
+    {
+      "cell_index": 64,
+      "execution_count": 3001,
+      "source_preview": [
+        "# COMPLETE SAVED METRIC SUMMARY",
+        "ALL_MEASURED_METRICS = pd.DataFrame(["
+      ],
+      "files": [
+        {
+          "path": "cell_064_output_00_stream.txt",
+          "sha256": "867e537c3cb77801ddaaf5933d39ef0425f3a583e650f67b9c4b30720cec5d7f"
+        }
+      ]
+    },
+    {
+      "cell_index": 66,
+      "execution_count": 4001,
+      "source_preview": [
+        "# COMPLETE MODEL-EVALUATION SUMMARY \u2014 SAVED OUTPUT",
+        "CLASSIFICATION_EVALUATION = pd.DataFrame(["
+      ],
+      "files": [
+        {
+          "path": "cell_066_output_00_stream.txt",
+          "sha256": "b34fe0b6b62a245170d9dccb2a0326b82325245a146824279ddfe288ba3f2900"
+        }
+      ]
+    },
+    {
+      "cell_index": 68,
+      "execution_count": 5001,
+      "source_preview": [
+        "# UNIFIED ALL-FEATURE / ALL-SOLUTION METRIC OUTPUT",
+        "ALL_FEATURE_SOLUTION_METRICS = pd.DataFrame(["
+      ],
+      "files": [
+        {
+          "path": "cell_068_output_00_stream.txt",
+          "sha256": "c0b00c550c42a6073f65a7e0613017d8ed503beed152ec94cff6545db3c79bea"
+        }
+      ]
+    },
+    {
+      "cell_index": 70,
+      "execution_count": 6001,
+      "source_preview": [
+        "# FINAL OPERATIONAL CLASSIFICATION / SOLUTION DASHBOARD",
+        "# Historical-delay operational solution uses the feature-engineered delay-action classification."
+      ],
+      "files": [
+        {
+          "path": "cell_070_output_00_stream.txt",
+          "sha256": "11502f30b12dc57fb3a5c80b16a9ab6d4b306cbf766330d11b965ad1e5b3032d"
+        }
+      ]
+    },
+    {
+      "cell_index": 72,
+      "execution_count": 7001,
+      "source_preview": [
+        "# COMPLETE ETA + CONGESTION + BERTH + ALL-SOLUTION DASHBOARD",
+        ""
+      ],
+      "files": [
+        {
+          "path": "cell_072_output_00_stream.txt",
+          "sha256": "8d64de686626e8570eb0dc92f289206d8108a18b37e9b69aee2ce5b820ac4223"
+        }
+      ]
+    },
+    {
+      "cell_index": 74,
+      "execution_count": 8001,
+      "source_preview": [
+        "# ENHANCED ETA FEATURE-ENGINEERING / EVALUATION DASHBOARD",
+        "# Feature families used by the ETA pipeline:"
+      ],
+      "files": [
+        {
+          "path": "cell_074_output_00_stream.txt",
+          "sha256": "335b6787262c45b2d449299111b92a3fb9bf49ea24e65ab018fb3a77fe18f291"
+        }
+      ]
+    }
+  ]
+}

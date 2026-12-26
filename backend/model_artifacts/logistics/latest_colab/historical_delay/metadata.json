@@ -1,0 +1,14 @@
+{
+  "task": "historical_delay",
+  "algorithm": "ExtraTreesRegressor",
+  "target": "historical_avg_delay_hours",
+  "version": "20261007T095229Z",
+  "artifact_sha256": "dd032ff4471c97e4a7658c743fb1b22558645574780aad25e14c0860c92c02f4",
+  "dataset_sha256": {
+    "ais": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d",
+    "weather": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0",
+    "logistics": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+  },
+  "split": "GroupShuffleSplit by MMSI, test_size=0.20, random_state=42",
+  "trained_at": "2026-10-07T09:52:30.762383+00:00"
+}

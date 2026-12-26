@@ -1,0 +1,45 @@
+{
+  "name": "maritime-ai-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.jsx",
+    "build": "vite build --config vite.config.jsx",
+    "lint": "eslint .",
+    "test:congestion": "node --import ./scripts/register-jsx-loader.mjs --test src/logistics/components/congestion/__tests__/*.test.jsx",
+    "test:command": "node --import ./scripts/register-jsx-loader.mjs --test src/logistics/__tests__/*.test.jsx",
+    "test:delay": "node --import ./scripts/register-jsx-loader.mjs --test src/logistics/simulation/__tests__/delaySimulation.test.jsx",
+    "preview": "vite preview --config vite.config.jsx"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.99.0",
+    "@react-three/fiber": "^8.15.16",
+    "@tanstack/react-query": "^5.18.0",
+    "axios": "^1.6.7",
+    "clsx": "^2.1.0",
+    "echarts": "^5.5.0",
+    "echarts-for-react": "^3.0.2",
+    "echarts-gl": "^2.1.0",
+    "framer-motion": "^13.1.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.330.0",
+    "maplibre-gl": "^6.7.0",
+    "react": "^18.2.0",
+    "react-countup": "^6.5.3",
+    "react-dom": "^18.2.0",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^6.22.0",
+    "tailwind-merge": "^2.2.1",
+    "three": "^0.161.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.1.0"
+  }
+}

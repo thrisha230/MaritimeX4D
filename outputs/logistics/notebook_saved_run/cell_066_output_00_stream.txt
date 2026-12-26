@@ -1,0 +1,22 @@
+CLASSIFICATION — ACCURACY / PRECISION / RECALL / F1
+Port Congestion | CatBoost             | 97.60 | 97.62 | 97.60 | 97.59
+Port Congestion | ExtraTrees           | 97.90 | 97.91 | 97.90 | 97.90
+Port Congestion | HistGradientBoosting | 97.60 | 97.61 | 97.60 | 97.59
+Delay Action    | CatBoost             | 99.60 | 99.60 | 99.60 | 99.60
+Delay Action    | ExtraTrees           | 98.90 | 98.89 | 98.90 | 98.89
+Delay Action    | HistGradientBoosting | 99.70 | 99.70 | 99.70 | 99.70
+
+REGRESSION
+ETA / Transit best held-out R2: 0.9043
+Historical Delay best ±10 h tolerance accuracy: 81.50%
+
+OPERATIONAL / OPTIMIZATION SOLUTIONS
+Collision Risk       : 100.00% CPA/TCPA rule consistency (3,887 encounters)
+Collision Avoidance  : 100.00% solution validation
+Berth Allocation     : 100.00% solution validation
+Shortest Route       : 100.00% A* objective validation
+Safest Route         : 100.00% A* objective validation
+Best Route           : 100.00% A* objective validation
+
+Collision multiclass Precision/F1 is not independently measurable because supplied encounters are LOW only.
+No predictive result was changed to force 100%.

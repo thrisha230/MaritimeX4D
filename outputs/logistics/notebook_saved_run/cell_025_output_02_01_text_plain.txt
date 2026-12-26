@@ -1,0 +1,13 @@
+     destination_port berth_id  ...  estimated_free_capacity_proxy  queue_wait_hours
+1817          Colombo      B08  ...                         3.9995             19.95
+1268        Singapore      B06  ...                         1.5996             11.63
+3682        Singapore      B10  ...                         7.1964              5.99
+3943          Colombo      B14  ...                         0.7995              7.99
+3879        Singapore      B07  ...                         1.5980              6.80
+2778           Mumbai      B07  ...                         6.3912             12.83
+2150        Singapore      B02  ...                         3.1948             13.29
+3626          Colombo      B10  ...                         2.3955              7.13
+4883           Mumbai      B16  ...                         7.1865             24.70
+1564          Colombo      B08  ...                         0.7984              0.00
+
+[10 rows x 6 columns]

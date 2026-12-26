@@ -1,0 +1,19 @@
+                                                                              value
+priority                                                                       HIGH
+active_alerts                     [{'priority': 'HIGH', 'category': 'PORT_CONGES...
+routes                            [{'Route Type': 'SHORTEST', 'Route ID': 'R017'...
+legacy_alert_summary              [HIGH destination-port congestion, Port queue ...
+recommendations                                                                  []
+eta.MMSI                                                                  419000003
+eta.timestamp                                             2024-01-30 23:49:00+00:00
+eta.destination                                                              MUMBAI
+eta.remaining_distance_nm                                                652.520063
+eta.effective_speed_knots                                                     11.11
+eta.estimated_remaining_hours                                             58.732679
+eta.predicted_ETA                               2024-02-02 10:32:57.644277340+00:00
+eta.method                        AIS distance/speed operational ETA (actual arr...
+congestion.class                                                               High
+congestion.queue_wait_hours                                                   14.85
+berth.recommended_scenario_berth                                                B08
+berth.live_availability_claimed                                               False
+collision.highest_risk                                                          LOW

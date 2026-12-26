@@ -1,0 +1,6 @@
+A* query: Mundra -> Dubai
+SHORTEST : ['Mundra', 'Dubai']
+SAFEST : ['Mundra', 'Dubai']
+BEST : ['Mundra', 'Dubai']
+Transit algorithm: CatBoostRegressor | Risk algorithm: ExtraTreesRegressor
+NOTE: 100/100 route quality means best under that objective; it is not ML test accuracy.

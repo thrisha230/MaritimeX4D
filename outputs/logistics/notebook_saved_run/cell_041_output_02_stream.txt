@@ -1,0 +1,1 @@
+Recommended evaluated alternative: {'course_change_deg': 30, 'speed_factor': 1.2, 'candidate_COG': 297.01, 'candidate_SOG': 7.428, 'CPA_nm': 17.34557071905423, 'TCPA_min': 253.65466089856812, 'risk': 'LOW', 'risk_rank': 0, 'maneuver_size': 1.2}

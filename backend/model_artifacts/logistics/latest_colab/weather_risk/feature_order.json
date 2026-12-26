@@ -1,0 +1,13 @@
+{
+  "features": [
+    "AT",
+    "D",
+    "SLP",
+    "SST",
+    "W",
+    "Relative_Humidity",
+    "Cloudiness",
+    "Wave_Height_m",
+    "Visibility_km"
+  ]
+}

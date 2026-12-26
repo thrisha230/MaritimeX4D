@@ -1,0 +1,15 @@
+{
+  "features": [
+    "planned_distance_km",
+    "queue_wait_hours",
+    "vessels_waiting",
+    "berth_occupancy_pct",
+    "port_service_hours",
+    "customs_clearance_hours",
+    "port_congestion_score",
+    "navigation_complexity_score",
+    "route_operational_risk_score",
+    "geopolitical_risk_score",
+    "seasonal_route_risk"
+  ]
+}

@@ -1,0 +1,4 @@
+        MMSI  ...                                             method
+0  419000003  ...  AIS distance/speed operational ETA (actual arr...
+
+[1 rows x 8 columns]

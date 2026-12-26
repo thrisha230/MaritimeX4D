@@ -1,0 +1,1 @@
+Waypoints/map are not fabricated: Dataset 3 provides route records/counts but not route geometry.

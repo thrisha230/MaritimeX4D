@@ -1,0 +1,6 @@
+  priority  ...                                     recommendation
+0     HIGH  ...  Use congestion-aware berth allocation and eval...
+1     HIGH  ...                 Compare against safest route R017.
+2  WARNING  ...  Monitor voyage progress and destination-port c...
+
+[3 rows x 5 columns]

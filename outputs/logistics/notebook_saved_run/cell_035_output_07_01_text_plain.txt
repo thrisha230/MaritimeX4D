@@ -1,0 +1,6 @@
+                        Algorithm  Accuracy  ...  Macro Recall  Macro F1
+0              CatBoostClassifier  0.969333  ...      0.947959  0.962287
+2  HistGradientBoostingClassifier  0.961333  ...      0.950013  0.960893
+1            ExtraTreesClassifier  0.945333  ...      0.893251  0.922472
+
+[3 rows x 5 columns]

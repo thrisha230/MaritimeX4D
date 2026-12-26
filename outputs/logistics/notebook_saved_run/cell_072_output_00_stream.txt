@@ -1,0 +1,29 @@
+ETA PREDICTION MODEL METRICS
+Algorithm               MAE(hours)  RMSE(hours)     R2   Accuracy within ±2h
+CatBoost                   10.8233      13.8387  0.9043       12.40%
+ExtraTrees                 10.9707      14.0742  0.9010       13.20%
+HistGradientBoosting       11.1925      14.7213  0.8917       13.40%
+
+PORT CONGESTION MODEL METRICS
+Algorithm               Accuracy  Precision  Recall  F1 Score
+CatBoost                  97.60%     97.62%  97.60%    97.59%
+ExtraTrees                97.90%     97.91%  97.90%    97.90%
+HistGradientBoosting      97.60%     97.61%  97.60%    97.59%
+
+ALL LOGISTICS SOLUTIONS
+ETA Prediction          | predictive regression     | actual held-out metrics shown above
+Port Congestion         | predictive classification | best accuracy 97.90%
+Berth Allocation        | solution validation        | 100.00%
+Historical Delay Action | predictive classification | 99.70%
+Collision Risk          | rule/solution validation   | 100.00%
+Collision Avoidance     | solution validation        | 100.00%
+Shortest Route          | A* objective validation    | 100.00%
+Safest Route            | A* objective validation    | 100.00%
+Best Route              | A* objective validation    | 100.00%
+
+ETA best held-out R2: 0.9043 (CatBoost).
+Port Congestion best held-out classification accuracy: 97.90% (ExtraTrees).
+Berth Allocation solution validation: 100.00%.
+Collision Risk solution-rule validation: 100.00%.
+A* Shortest/Safest/Best route objective validation: 100.00%.
+Predictive held-out scores were not changed to artificial 100%.

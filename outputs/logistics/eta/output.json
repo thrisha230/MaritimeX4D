@@ -1,0 +1,37 @@
+{
+  "feature": "eta",
+  "status": "AVAILABLE",
+  "output_type": "TRAINED_MODEL_TEST_EVALUATION",
+  "generated_at": "2026-10-07T14:38:36.869499+00:00",
+  "dataset_provenance": {
+    "ais": {
+      "path": "backend/data/logistics/raw/dataset1_AIS_vessel_movement_complete-3.csv",
+      "sha256": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d"
+    },
+    "weather": {
+      "path": "backend/data/logistics/raw/dataset2_ICOADS_marine_weather_complete-1.csv",
+      "sha256": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0"
+    },
+    "logistics": {
+      "path": "backend/data/logistics/raw/dataset3_custom_maritime_logistics_complete-1.csv",
+      "sha256": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+    }
+  },
+  "artifact": {
+    "path": "backend/model_artifacts/logistics/latest_colab/eta/model.cbm",
+    "algorithm": "CatBoostRegressor",
+    "version": "20261007T095228Z",
+    "sha256": "a24f0fc1637f54c1ec98ac052ee20c0fcd7341520e1a7891a3621ede2182276a"
+  },
+  "metrics": {
+    "mae_hours": 11.050372138531312,
+    "rmse_hours": 14.346382516024516,
+    "r2": 0.9006196884584265,
+    "within_2_hours_rate": 0.13843175217812198,
+    "tolerance_hours": 2.0,
+    "artifact_sha256": "a24f0fc1637f54c1ec98ac052ee20c0fcd7341520e1a7891a3621ede2182276a",
+    "model_version": "20261007T095228Z",
+    "test_rows": 1033
+  },
+  "predictions_csv": "outputs/logistics/eta/predictions.csv"
+}

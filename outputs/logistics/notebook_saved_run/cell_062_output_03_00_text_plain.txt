@@ -1,0 +1,4 @@
+           Algorithm    MAE   RMSE      R2  Accuracy within ±10.0
+            CatBoost 6.0993 7.0994 -0.0241                   80.9
+          ExtraTrees 6.1007 7.0674 -0.0149                   81.5
+HistGradientBoosting 6.2690 7.3026 -0.0836                   81.0

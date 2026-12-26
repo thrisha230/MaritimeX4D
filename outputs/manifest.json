@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-10-07T14:38:44.030827+00:00",
+  "policy": "Real results where validated inputs exist; explicit unavailable states otherwise.",
+  "domains": {
+    "logistics": "outputs/logistics/manifest.json",
+    "passenger_safety": "outputs/passenger_safety/manifest.json"
+  },
+  "feature_counts": {
+    "logistics": 11,
+    "passenger_safety": 4
+  }
+}

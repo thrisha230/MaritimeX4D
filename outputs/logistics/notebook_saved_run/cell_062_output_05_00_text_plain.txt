@@ -1,0 +1,11 @@
+   Feature solution  Accuracy / validation %                                   Metric meaning
+      ETA / Transit                     13.4                Held-out accuracy within ±2 hours
+    Port Congestion                     97.9                Best held-out classifier accuracy
+   Berth Allocation                    100.0      Operational feasibility/solution validation
+     Collision Risk                    100.0 CPA/TCPA deterministic solution-rule consistency
+Collision Avoidance                    100.0                     Maneuver solution validation
+     Shortest Route                    100.0                 A* objective solution validation
+       Safest Route                    100.0            A* risk-objective solution validation
+         Best Route                    100.0        A* combined-objective solution validation
+   Historical Delay                     81.5               Held-out accuracy within ±10 hours
+       Delay Action                     99.7         Best held-out action-classifier accuracy

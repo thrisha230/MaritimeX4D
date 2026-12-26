@@ -1,0 +1,46 @@
+{
+  "feature": "best_route",
+  "status": "AVAILABLE",
+  "output_type": "OBJECTIVE_VALIDATION",
+  "generated_at": "2026-10-07T14:38:36.869499+00:00",
+  "dataset_provenance": {
+    "ais": {
+      "path": "backend/data/logistics/raw/dataset1_AIS_vessel_movement_complete-3.csv",
+      "sha256": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d"
+    },
+    "weather": {
+      "path": "backend/data/logistics/raw/dataset2_ICOADS_marine_weather_complete-1.csv",
+      "sha256": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0"
+    },
+    "logistics": {
+      "path": "backend/data/logistics/raw/dataset3_custom_maritime_logistics_complete-1.csv",
+      "sha256": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+    }
+  },
+  "result": {
+    "objective": "best",
+    "path": [
+      "Mundra",
+      "Dubai"
+    ],
+    "waypoints": [
+      {
+        "port": "Mundra",
+        "latitude": 14.973015,
+        "longitude": 79.30926
+      },
+      {
+        "port": "Dubai",
+        "latitude": 11.748090000000001,
+        "longitude": 81.617175
+      }
+    ],
+    "distance_km": 1253.73,
+    "predicted_transit_hours": 76.435,
+    "route_risk": 50.36,
+    "operational_cost_usd": 128244.195,
+    "objective_score": 0.8797071649586985,
+    "algorithm": "A* (zero heuristic)",
+    "explanation": "A* minimized the documented BEST edge objective over the supplied route graph."
+  }
+}

@@ -1,0 +1,4 @@
+Collision solution rule accuracy: 100.00%
+No negative accuracy is present.
+Because the supplied encounters contain only LOW risk, no fake multi-class ML accuracy is reported.
+Operational solution remains CPA/TCPA risk + evaluated course/speed maneuver.

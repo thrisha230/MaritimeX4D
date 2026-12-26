@@ -1,0 +1,12 @@
+{
+  "feature": "safety_risk",
+  "generated_at": "2026-10-07T14:38:44.019714+00:00",
+  "production_status": {
+    "status": "unavailable",
+    "state": "BLOCKED_BY_ARTIFACT",
+    "reason": "Invalid or missing Passenger Safety manifest: metadata.json"
+  },
+  "training_evidence": null,
+  "inference_output_created": false,
+  "reason": "A fake detection or risk result was not generated when a validated artifact was unavailable."
+}

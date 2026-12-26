@@ -1,0 +1,1 @@
+Recommended berth: B04 | model: CatBoostRegressor | berth-occupancy test: {'MAE': 1.5521206838169668, 'RMSE': 2.6960680849546925, 'R2': 0.9859406996469067}

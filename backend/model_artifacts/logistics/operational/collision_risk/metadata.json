@@ -1,0 +1,14 @@
+{
+  "task": "collision_risk",
+  "artifact_type": "deterministic_rule_validation",
+  "algorithm": "Deterministic CPA/TCPA risk engine",
+  "method": "deterministic_cpa_tcpa",
+  "target": "risk_category",
+  "version": "20261007T143836Z",
+  "status": "AVAILABLE",
+  "generated_at": "2026-10-07T14:38:36.869499+00:00",
+  "source_output": "outputs/logistics/collision_risk/output.json",
+  "source_output_sha256": "66f0dc0ed710baf3d312abef4bd5b9d94131b9bccd192a80ec8ce5e9794671bf",
+  "is_ml_model": false,
+  "safety_authority": "deterministic_cpa_tcpa"
+}

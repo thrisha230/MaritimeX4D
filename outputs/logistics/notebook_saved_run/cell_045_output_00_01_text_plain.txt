@@ -1,0 +1,12 @@
+                         feature  importance
+8   route_operational_risk_score    0.026475
+9        geopolitical_risk_score    0.010521
+7    navigation_complexity_score    0.007377
+1               queue_wait_hours    0.002704
+4             port_service_hours    0.001882
+5        customs_clearance_hours    0.000220
+10           seasonal_route_risk   -0.000946
+3            berth_occupancy_pct   -0.003334
+2                vessels_waiting   -0.008709
+0            planned_distance_km   -0.012388
+6          port_congestion_score   -0.019027

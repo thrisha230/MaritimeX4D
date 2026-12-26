@@ -1,0 +1,17 @@
+{
+  "evaluation_type": "RULE_VALIDATION",
+  "method": "deterministic_cpa_tcpa",
+  "sample_count": 1,
+  "risk_category_counts": {
+    "LOW": 1
+  },
+  "encounter_state_counts": {
+    "DIVERGING": 1
+  },
+  "observed_separation_nm": 277.50397523504944,
+  "observed_cpa_nm": 277.50397523504944,
+  "observed_tcpa_minutes": -497.46672055123025,
+  "observed_relative_speed_knots": 25.303005816168596,
+  "source_output_sha256": "66f0dc0ed710baf3d312abef4bd5b9d94131b9bccd192a80ec8ce5e9794671bf",
+  "note": "Single-case operational validation evidence; no aggregate accuracy claim is made."
+}

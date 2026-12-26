@@ -1,0 +1,77 @@
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solution</th>
+      <th>Algorithm/Method</th>
+      <th>Measured score</th>
+      <th>Result meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Berth allocation under congestion</td>
+      <td>CatBoostRegressor</td>
+      <td>0.985941</td>
+      <td>Trained occupancy + constrained ranking; scena...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Collision risk</td>
+      <td>Deterministic CPA/TCPA</td>
+      <td>NaN</td>
+      <td>Approved classifier excludes CPA/TCPA target-d...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Collision alternative maneuver</td>
+      <td>CPA/TCPA candidate maneuver evaluation</td>
+      <td>NaN</td>
+      <td>Course/speed alternatives evaluated mathematic...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Shortest route</td>
+      <td>A* + CatBoostRegressor</td>
+      <td>100.000000</td>
+      <td>A* over supplied route graph + minimum-distanc...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Safest route</td>
+      <td>A* + ExtraTreesRegressor</td>
+      <td>100.000000</td>
+      <td>A* + ML risk estimate + normalized safety cost...</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Best route</td>
+      <td>A* + CatBoostRegressor + ExtraTreesRegressor</td>
+      <td>100.000000</td>
+      <td>A* + distance/time/risk/congestion/cost; score...</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Delay analysis / why</td>
+      <td>ExtraTreesRegressor</td>
+      <td>-0.040500</td>
+      <td>Historical-delay model + evidence factors; act...</td>
+    </tr>
+  </tbody>
+</table>
+</div>

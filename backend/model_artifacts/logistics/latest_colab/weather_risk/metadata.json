@@ -1,0 +1,22 @@
+{
+  "task": "weather_risk",
+  "algorithm": "ExtraTreesClassifier",
+  "target": "weather_risk_class",
+  "version": "20261018T125530Z",
+  "artifact_sha256": "32128b7aa8b2baf04cc967993c1751a7bc092883338f746f9140e28ce433b67a",
+  "dataset_sha256": {
+    "ais": "fc79a7c6264bdc3556803a80413abbe78c21edf3fb1530defc20fcd0f48d790d",
+    "weather": "e09cf6a89e349224619ea25b3ad59a0beb5ac77e9d0388d653256e7356bd4ca0",
+    "logistics": "daca9fc22f39bb97b7af7438575b782997d39f032c1590c9b6f848eea735c32c"
+  },
+  "split": "GroupShuffleSplit by MMSI, test_size=0.20, random_state=42",
+  "trained_at": "2026-10-18T12:55:33.910912+00:00",
+  "training_workflow": "notebooks/maritime_logistics_ml_ETA_FEATURE_ENGINEERING_SAVED_OUTPUT.ipynb",
+  "execution_environment": "local_reproduction_of_colab_workflow",
+  "source_dataset": "weather",
+  "target_definition": {
+    "High": "wave >= 4m or wind >= 30 or visibility < 2km",
+    "Medium": "wave >= 2.5m or wind >= 20 or visibility < 5km",
+    "Low": "all other observations"
+  }
+}

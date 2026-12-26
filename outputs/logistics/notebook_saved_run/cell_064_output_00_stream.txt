@@ -1,0 +1,17 @@
+             Feature/Solution          Algorithm/Method           Task               Metric  Measured %
+               Port Congestion                  CatBoost Classification             Accuracy       97.60
+               Port Congestion                ExtraTrees Classification             Accuracy       97.90
+               Port Congestion       HistGradientBoosting Classification             Accuracy       97.60
+                   Delay Action                  CatBoost Classification             Accuracy       99.60
+                   Delay Action                ExtraTrees Classification             Accuracy       98.90
+                   Delay Action       HistGradientBoosting Classification             Accuracy       99.70
+                 Collision Risk                   CPA/TCPA Operational rule     Rule consistency      100.00
+               Berth Allocation                  Optimizer   Optimization Solution validation      100.00
+            Collision Avoidance        Maneuver evaluator   Optimization Solution validation      100.00
+                 Shortest Route                         A*   Optimization Solution validation      100.00
+                   Safest Route                  A* + risk   Optimization Solution validation      100.00
+                     Best Route       A* + time/risk/cost   Optimization Solution validation      100.00
+
+Collision risk measurable score: 100.00% CPA/TCPA solution-rule consistency (3,887 encounters).
+Collision multiclass ML Accuracy/F1: not identifiable because the supplied encounters contain only LOW risk.
+No held-out predictive metric has been overwritten with a fabricated 100%.

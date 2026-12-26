@@ -1,0 +1,4 @@
+   predicted_historical_delay_hours  ... causality_claimed
+0                         11.697272  ...             False
+
+[1 rows x 3 columns]

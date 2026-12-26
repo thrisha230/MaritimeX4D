@@ -1,0 +1,16 @@
+{
+  "feature": "life_jacket",
+  "generated_at": "2026-10-07T14:38:44.019714+00:00",
+  "production_status": {
+    "status": "unavailable",
+    "state": "BLOCKED_BY_ARTIFACT",
+    "reason": "Invalid or missing Passenger Safety manifest: metadata.json"
+  },
+  "training_evidence": {
+    "status": "UNVERIFIED_TRAINING_EVIDENCE",
+    "path": "outputs/passenger_safety/life_jacket/supplied_training_evidence",
+    "provenance": "outputs/passenger_safety/life_jacket/provenance.json"
+  },
+  "inference_output_created": false,
+  "reason": "A fake detection or risk result was not generated when a validated artifact was unavailable."
+}

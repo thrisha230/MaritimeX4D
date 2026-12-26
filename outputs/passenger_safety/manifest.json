@@ -1,0 +1,30 @@
+{
+  "domain": "passenger_safety",
+  "generated_at": "2026-10-07T14:38:44.019714+00:00",
+  "features": {
+    "person_detection": {
+      "status": "UNAVAILABLE",
+      "output": "outputs/passenger_safety/person_detection/status.json",
+      "training_evidence": null
+    },
+    "fire_smoke": {
+      "status": "UNAVAILABLE",
+      "output": "outputs/passenger_safety/fire_smoke/status.json",
+      "training_evidence": null
+    },
+    "life_jacket": {
+      "status": "UNAVAILABLE",
+      "output": "outputs/passenger_safety/life_jacket/status.json",
+      "training_evidence": {
+        "status": "UNVERIFIED_TRAINING_EVIDENCE",
+        "path": "outputs/passenger_safety/life_jacket/supplied_training_evidence",
+        "provenance": "outputs/passenger_safety/life_jacket/provenance.json"
+      }
+    },
+    "safety_risk": {
+      "status": "UNAVAILABLE",
+      "output": "outputs/passenger_safety/safety_risk/status.json",
+      "training_evidence": null
+    }
+  }
+}

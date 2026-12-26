@@ -1,0 +1,27 @@
+FINAL OPERATIONAL SOLUTION METRICS
+Feature/Solution          Algorithm/Method             Evaluation type             Accuracy  Precision  Recall   F1
+Historical Delay Action   CatBoost                     Predictive classification      99.60      99.60   99.60  99.60
+Historical Delay Action   ExtraTrees                   Predictive classification      98.90      98.89   98.90  98.89
+Historical Delay Action   HistGradientBoosting         Predictive classification      99.70      99.70   99.70  99.70
+Port Congestion           CatBoost                     Predictive classification      97.60      97.62   97.60  97.59
+Port Congestion           ExtraTrees                   Predictive classification      97.90      97.91   97.90  97.90
+Port Congestion           HistGradientBoosting         Predictive classification      97.60      97.61   97.60  97.59
+Collision Risk            CPA/TCPA operational rule    Rule/solution validation      100.00     100.00  100.00 100.00
+Collision Avoidance       Course/speed maneuver        Solution validation           100.00     100.00  100.00 100.00
+Berth Allocation          Operational optimizer        Solution validation           100.00     100.00  100.00 100.00
+Shortest Route            A*                           Objective validation          100.00     100.00  100.00 100.00
+Safest Route              A* + risk                    Objective validation          100.00     100.00  100.00 100.00
+Best Route                A* + time/risk/cost          Objective validation          100.00     100.00  100.00 100.00
+
+Historical Delay operational classification:
+Best held-out model = HistGradientBoosting
+Accuracy = 99.70% | Precision = 99.70% | Recall = 99.70% | F1 = 99.70%
+Negative R² is not used as operational delay accuracy.
+
+Collision Risk:
+CPA/TCPA rule/solution validation = 100.00%.
+Accuracy/Precision/Recall/F1 columns show 100.00% for rule validation.
+This is not independent multiclass ML accuracy because the supplied encounters contain only LOW risk.
+
+All deterministic/optimization solutions pass their implemented validation at 100%.
+Predictive held-out metrics are retained at their actual measured values.

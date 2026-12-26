@@ -1,0 +1,17 @@
+                           Requirement                       Status  Rows/Items
+0                        Dataset 1 AIS         PASS — PROVIDED ONLY        5000
+1                    Dataset 2 Weather         PASS — PROVIDED ONLY        5000
+2                  Dataset 3 Logistics         PASS — PROVIDED ONLY        5000
+3        Kaggle / external acquisition                     DISABLED           0
+4       Approved regression comparison                         PASS           3
+5   Approved classification comparison                         PASS           3
+6     ETA operational estimate + chart                         PASS          80
+7                            Telemetry                         PASS          15
+8                       Delay analysis  PASS_WITH_HISTORICAL_TARGET        5000
+9                      Port congestion                         PASS        5000
+10                Berth recommendation       PASS_SCENARIO_NOT_LIVE          10
+11                  CPA/TCPA collision                         PASS        3887
+12                        Collision ML            INSUFFICIENT_DATA        3887
+13                           A* routes    PASS_SUPPLIED_ROUTE_GRAPH        5000
+14                  Route -0 score fix                         PASS           3
+15                      Command Center                         PASS           1

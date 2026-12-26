@@ -1,0 +1,6 @@
+  Route Type  ...                               Operational solution
+0   SHORTEST  ...                    Minimum supplied-route distance
+1     SAFEST  ...                     Lowest ML-assisted safety cost
+2       BEST  ...  Best distance/time/risk/congestion/cost trade-off
+
+[3 rows x 8 columns]

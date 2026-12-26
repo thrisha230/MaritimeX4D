@@ -1,0 +1,13 @@
+from backend.app.passenger_safety.schemas.api import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.common import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.fire_smoke import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.life_jacket import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.person_detection import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.safety_event import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.safety_risk import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.common import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.fire_smoke import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.life_jacket import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.person_detection import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.safety_event import *  # noqa: F401,F403
+from backend.app.passenger_safety.schemas.safety_risk import *  # noqa: F401,F403

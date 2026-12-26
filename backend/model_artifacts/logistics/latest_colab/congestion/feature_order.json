@@ -1,0 +1,16 @@
+{
+  "features": [
+    "berth_occupancy_pct",
+    "vessels_waiting",
+    "queue_wait_hours",
+    "historical_port_turnaround_hours",
+    "loading_hours",
+    "unloading_hours",
+    "port_service_hours",
+    "customs_clearance_hours",
+    "cargo_handling_capacity_mt_day",
+    "cargo_handling_required_mt",
+    "navigation_complexity_score",
+    "route_operational_risk_score"
+  ]
+}

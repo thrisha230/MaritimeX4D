@@ -1,0 +1,48 @@
+{
+  "accuracy": 1.0,
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "classes": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+  ],
+  "confusion_matrix": [
+    [
+      800,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      800,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      800,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      800
+    ]
+  ],
+  "class_distribution": {
+    "CRITICAL": 800,
+    "HIGH": 800,
+    "LOW": 800,
+    "MEDIUM": 800
+  },
+  "evaluation_type": "CPA/TCPA rule-surrogate agreement; not observed collision accuracy",
+  "artifact_sha256": "4ac785018e261835faea39fb8ac71be564a24c78b614d4ba5b3efa69fea237ec",
+  "model_version": "20261018T121113Z",
+  "test_rows": 3200
+}

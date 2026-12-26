@@ -1,0 +1,6 @@
+                     Solution  ...    Metric
+0  Transit-time / ETA support  ...        R2
+1            Historical delay  ...        R2
+2             Port congestion  ...  Macro F1
+
+[3 rows x 4 columns]

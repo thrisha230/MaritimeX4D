@@ -1,0 +1,22 @@
+{
+  "features": [
+    "planned_distance_km",
+    "waypoint_count",
+    "restricted_zone_count",
+    "navigational_hazard_count",
+    "route_conflict_zone_count",
+    "turning_point_count",
+    "channel_width_m",
+    "channel_depth_m",
+    "queue_wait_hours",
+    "loading_hours",
+    "unloading_hours",
+    "port_service_hours",
+    "customs_clearance_hours",
+    "port_congestion_score",
+    "navigation_complexity_score",
+    "route_operational_risk_score",
+    "geopolitical_risk_score",
+    "seasonal_route_risk"
+  ]
+}

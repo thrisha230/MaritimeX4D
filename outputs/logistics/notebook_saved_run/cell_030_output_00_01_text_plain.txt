@@ -1,0 +1,4 @@
+  current_risk    CPA_nm  ...                 safe_path_status       recommendation
+0          LOW  1.930008  ...  CURRENT_TRACK_LOW/MODERATE_RISK  Continue monitoring
+
+[1 rows x 5 columns]

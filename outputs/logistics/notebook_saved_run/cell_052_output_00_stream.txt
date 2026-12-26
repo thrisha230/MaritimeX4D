@@ -1,0 +1,55 @@
+{
+  "overall_priority": "HIGH",
+  "active_alert_count": 3,
+  "alerts": [
+    {
+      "priority": "HIGH",
+      "category": "PORT_CONGESTION",
+      "message": "High congestion/queue exposure at Dubai",
+      "evidence": {
+        "congestion_score": 100.0,
+        "queue_wait_hours": 21.6
+      },
+      "recommendation": "Use congestion-aware berth allocation and evaluate arrival timing."
+    },
+    {
+      "priority": "HIGH",
+      "category": "ROUTE_RISK",
+      "message": "Best-route predicted operational risk is elevated (1.000)",
+      "evidence": {
+        "route_id": "R004",
+        "predicted_route_risk": 1.0
+      },
+      "recommendation": "Compare against safest route R017."
+    },
+    {
+      "priority": "WARNING",
+      "category": "DELAY",
+      "message": "Delay exposure: 11.7 h",
+      "evidence": [
+        "PORT_CONGESTION",
+        "QUEUE_WAITING",
+        "HIGH_BERTH_OCCUPANCY",
+        "ROUTE_OPERATIONAL_RISK",
+        "VESSELS_WAITING"
+      ],
+      "recommendation": "Monitor voyage progress and destination-port conditions."
+    }
+  ],
+  "thresholds": {
+    "delay_warning_hours": 6.0,
+    "delay_high_hours": 12.0,
+    "berth_warning_occupancy_pct": 85.0,
+    "berth_high_occupancy_pct": 95.0,
+    "queue_warning_hours": 2.0,
+    "queue_high_hours": 6.0,
+    "route_risk_warning": 0.6,
+    "route_risk_high": 0.75,
+    "cpa_warning_nm": 2.0,
+    "cpa_high_nm": 1.0,
+    "cpa_critical_nm": 0.5,
+    "tcpa_warning_min": 120.0,
+    "tcpa_high_min": 60.0,
+    "tcpa_critical_min": 30.0
+  }
+}

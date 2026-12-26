@@ -1,0 +1,2 @@
+Selected: ExtraTreesRegressor
+Untouched test: {'MAE': 10.760107403703703, 'RMSE': 13.8037632368428, 'R2': 0.9068785532908885}

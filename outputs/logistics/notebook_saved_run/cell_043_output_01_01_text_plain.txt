@@ -1,0 +1,6 @@
+                       Algorithm  ...  Validation R2
+1            ExtraTreesRegressor  ...      -0.033848
+0              CatBoostRegressor  ...      -0.035907
+2  HistGradientBoostingRegressor  ...      -0.099859
+
+[3 rows x 4 columns]

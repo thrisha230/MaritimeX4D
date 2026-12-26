@@ -1,0 +1,53 @@
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>priority</th>
+      <th>category</th>
+      <th>message</th>
+      <th>evidence</th>
+      <th>recommendation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>HIGH</td>
+      <td>PORT_CONGESTION</td>
+      <td>High congestion/queue exposure at Dubai</td>
+      <td>{'congestion_score': 100.0, 'queue_wait_hours'...</td>
+      <td>Use congestion-aware berth allocation and eval...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>HIGH</td>
+      <td>ROUTE_RISK</td>
+      <td>Best-route predicted operational risk is eleva...</td>
+      <td>{'route_id': 'R004', 'predicted_route_risk': 1.0}</td>
+      <td>Compare against safest route R017.</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>WARNING</td>
+      <td>DELAY</td>
+      <td>Delay exposure: 11.7 h</td>
+      <td>[PORT_CONGESTION, QUEUE_WAITING, HIGH_BERTH_OC...</td>
+      <td>Monitor voyage progress and destination-port c...</td>
+    </tr>
+  </tbody>
+</table>
+</div>

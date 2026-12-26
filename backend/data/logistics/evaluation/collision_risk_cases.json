@@ -1,0 +1,78 @@
+{
+  "benchmark": "CPA/TCPA threshold validation",
+  "version": "1",
+  "cases": [
+    {
+      "id": "critical_head_on_18m",
+      "expected_risk": "CRITICAL",
+      "own_ship": {"vessel_id": "OWN-01", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-01", "latitude": 0.0, "longitude": 0.1, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "critical_offset_27m",
+      "expected_risk": "CRITICAL",
+      "own_ship": {"vessel_id": "OWN-02", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-02", "latitude": 0.004166667, "longitude": 0.15, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "critical_boundary_cpa",
+      "expected_risk": "CRITICAL",
+      "own_ship": {"vessel_id": "OWN-03", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-03", "latitude": 0.0075, "longitude": 0.066666667, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "high_head_on_36m",
+      "expected_risk": "HIGH",
+      "own_ship": {"vessel_id": "OWN-04", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-04", "latitude": 0.0, "longitude": 0.2, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "high_offset_54m",
+      "expected_risk": "HIGH",
+      "own_ship": {"vessel_id": "OWN-05", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-05", "latitude": 0.011666667, "longitude": 0.3, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "high_cpa_33m",
+      "expected_risk": "HIGH",
+      "own_ship": {"vessel_id": "OWN-06", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-06", "latitude": 0.01, "longitude": 0.183333333, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "medium_head_on_72m",
+      "expected_risk": "MEDIUM",
+      "own_ship": {"vessel_id": "OWN-07", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-07", "latitude": 0.0, "longitude": 0.4, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "medium_offset_108m",
+      "expected_risk": "MEDIUM",
+      "own_ship": {"vessel_id": "OWN-08", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-08", "latitude": 0.025, "longitude": 0.6, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "medium_cpa_60m",
+      "expected_risk": "MEDIUM",
+      "own_ship": {"vessel_id": "OWN-09", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-09", "latitude": 0.02, "longitude": 0.333333333, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "low_head_on_150m",
+      "expected_risk": "LOW",
+      "own_ship": {"vessel_id": "OWN-10", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-10", "latitude": 0.0, "longitude": 0.833333333, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "low_safe_cpa",
+      "expected_risk": "LOW",
+      "own_ship": {"vessel_id": "OWN-11", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 90.0},
+      "target_ship": {"vessel_id": "TARGET-11", "latitude": 0.041666667, "longitude": 0.1, "sog_knots": 10.0, "cog_degrees": 270.0}
+    },
+    {
+      "id": "low_diverging",
+      "expected_risk": "LOW",
+      "own_ship": {"vessel_id": "OWN-12", "latitude": 0.0, "longitude": 0.0, "sog_knots": 10.0, "cog_degrees": 270.0},
+      "target_ship": {"vessel_id": "TARGET-12", "latitude": 0.0, "longitude": 0.133333333, "sog_knots": 10.0, "cog_degrees": 90.0}
+    }
+  ]
+}

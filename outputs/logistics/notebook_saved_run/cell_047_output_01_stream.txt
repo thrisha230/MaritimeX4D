@@ -1,0 +1,1 @@
+Accuracy policy: never hard-code 100%. Genuine untouched-test 100% is reported only if achieved.

@@ -1,0 +1,16 @@
+{
+  "status": "UNVERIFIED_TRAINING_EVIDENCE",
+  "source": "frontend/public/training_results",
+  "production_artifact": false,
+  "reason": "No matching notebook, dataset manifest, model binary, or artifact hash binding was supplied.",
+  "files": {
+    "confusion_matrix.png": "f56918b2ab5c676cf45c7fd0c2f5ef6808196d2b0621dfe392eefe02f06595be",
+    "confusion_matrix_normalized.png": "3dbd310f6c9d1600a18a7ec3a651e7a8559037be414f68a477c8c6108c3b3880",
+    "real_human_annotated_sample_1.jpg": "cba59c36078d9c2650373033b24369aab4a55f1349df6470bef6ead5544b35b8",
+    "real_human_annotated_sample_2.jpg": "404c2bc844cd4e8d2ed3c5ea9a1543d7975b60c5e79540cee95cc8b1a7e423f4",
+    "results.png": "a606f7004047e9959103d745ee7af608bf06ceb3e3f210b59095ba7ef198670b",
+    "training_metrics.json": "9c37d125a2f13bd770bd643e74afb7cf16806ba0d3d3bd6a86077452d01e420a",
+    "val_batch0_labels.jpg": "b652fe47af94094e67651991c15e78aebacb52457f3ef494588c7ab13b3e4904",
+    "val_batch0_pred.jpg": "f6fd287b31c37cf0b751a6b4efc895ed2a4f58f28f7c0ec8a3b7d4ce7f18a495"
+  }
+}

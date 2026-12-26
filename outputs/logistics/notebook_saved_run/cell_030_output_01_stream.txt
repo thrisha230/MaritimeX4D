@@ -1,0 +1,1 @@
+No fabricated alternative waypoints are produced because a navigable marine graph is not present.
