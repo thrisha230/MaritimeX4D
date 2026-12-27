@@ -1,5 +1,32 @@
 import { API_BASE, storedToken } from './authApi';
 
+const LOCAL_API = 'http://127.0.0.1:8000/api/v1';
+const LOCAL_TOKEN_KEY = 'maritimex_local_safety_token';
+export const usesLocalVideoProcessing = () => window.location.origin === 'https://maritime-x4-d-eight.vercel.app';
+const localVideoPath = path => /^\/safety\/(lifejacket|tracking|fire)\/?$/.test(window.location.pathname)
+  && /^\/safety\/(videos(?:[/?]|$)|models(?:[/?]|$)|incidents(?:[/?]|$)|alerts(?:[/?]|$))/.test(path);
+export const hasLocalSafetyConnection = () => Boolean(sessionStorage.getItem(LOCAL_TOKEN_KEY));
+export const disconnectLocalSafety = () => sessionStorage.removeItem(LOCAL_TOKEN_KEY);
+
+export async function connectLocalSafety(username, password) {
+  const response = await fetch(`${LOCAL_API}/auth/token`, {
+    method: 'POST',
+    body: new URLSearchParams({ username, password }),
+  });
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.detail || 'Local sign-in failed');
+  sessionStorage.setItem(LOCAL_TOKEN_KEY, payload.access_token);
+}
+
+function requestTarget(path) {
+  if (usesLocalVideoProcessing() && localVideoPath(path)) {
+    const token = sessionStorage.getItem(LOCAL_TOKEN_KEY);
+    if (!token) throw new Error('Connect to the local video processor first.');
+    return { base: LOCAL_API, token };
+  }
+  return { base: API_BASE, token: storedToken() };
+}
+
 export class PassengerSafetyApiError extends Error {
   constructor(message, status, details) {
     super(message);
@@ -10,13 +37,13 @@ export class PassengerSafetyApiError extends Error {
 }
 
 async function request(path, { method = 'GET', body, signal, isFormData = false, cache } = {}) {
-  const token = storedToken();
+  const { base, token } = requestTarget(path);
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
   if (!isFormData) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(`${base}${path}`, {
     method,
     signal,
     cache,
@@ -35,8 +62,8 @@ async function request(path, { method = 'GET', body, signal, isFormData = false,
 }
 
 async function requestBlob(path, signal) {
-  const token = storedToken();
-  const response = await fetch(`${API_BASE}${path}`, {
+  const { base, token } = requestTarget(path);
+  const response = await fetch(`${base}${path}`, {
     signal,
     cache: 'no-store',
     headers: token ? { Authorization: `Bearer ${token}` } : {},

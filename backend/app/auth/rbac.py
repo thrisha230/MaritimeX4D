@@ -82,6 +82,10 @@ def get_current_user(
             settings.environment.casefold() == "development"
             and settings.local_development_auth_bypass
             and _is_loopback_request(request)
+            and request.headers.get("origin", "") in {
+                "", "http://localhost:3000", "http://127.0.0.1:3000",
+                "http://localhost:5173", "http://127.0.0.1:5173",
+            }
         )
         if local_bypass_enabled:
             username = settings.local_development_auth_username

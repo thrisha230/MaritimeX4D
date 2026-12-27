@@ -456,13 +456,7 @@ def process_video_job(
             if video is not None:
                 video.status = "FAILED"
                 video.completed_at = utcnow()
-                exc_str = str(exc)
-                if "Local Roboflow inference request failed" in exc_str or "roboflow" in exc_str.lower():
-                    video.error_message = (
-                        "Local Roboflow inference service is not running on port 9001. "
-                        "Start it with: python scripts/run_local_roboflow.py"
-                    )
-                elif isinstance(exc, DomainError):
+                if isinstance(exc, DomainError):
                     video.error_message = str(exc)
                 else:
                     video.error_message = "Video processing failed; consult server logs"

@@ -110,7 +110,11 @@ class RoboflowDetectionAdapter:
                 except (ValueError, AttributeError):
                     response_detail = response.text[:500]
             message = "Local Roboflow inference request failed"
-            if status_code == 403:
+            if isinstance(exc, httpx.ConnectError):
+                message = "Cannot connect to local Roboflow inference on port 9001. Start scripts/run_local_roboflow.py."
+            elif isinstance(exc, httpx.ReadTimeout):
+                message = "Local Roboflow inference timed out while loading or running the model."
+            elif status_code == 403:
                 message = "Roboflow did not authorize the private model download or local deployment"
             raise DependencyUnavailableError(
                 message,

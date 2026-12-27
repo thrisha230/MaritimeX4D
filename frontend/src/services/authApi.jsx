@@ -50,6 +50,7 @@ export const authApi = {
   logout: () => {
     localStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem('maritimex_local_safety_token');
   },
 };
 
