@@ -61,9 +61,10 @@ class RoboflowDetectionAdapter:
                 details={"state": "LOCAL_INFERENCE_REQUIRED", "dependency": "roboflow"},
             )
         self.endpoint = f"{api_url.rstrip('/')}/{model_id}"
+        self._request_timeout = httpx.Timeout(600.0, connect=5.0)
         self.client = httpx.Client(
             headers={"Authorization": f"Bearer {api_key.strip()}"},
-            timeout=httpx.Timeout(60.0),
+            timeout=self._request_timeout,
         )
 
     def infer(self, frame: Any) -> list[Detection]:
@@ -87,6 +88,8 @@ class RoboflowDetectionAdapter:
                     )
                     response.raise_for_status()
                     result = response.json()
+                    self._request_timeout = httpx.Timeout(60.0, connect=5.0)
+                    self.client.timeout = self._request_timeout
                     break
                 except (httpx.ConnectError, httpx.ReadTimeout, httpx.RemoteProtocolError):
                     if attempt == 2:
@@ -97,7 +100,7 @@ class RoboflowDetectionAdapter:
                         pass
                     self.client = httpx.Client(
                         headers={"Authorization": f"Bearer {self.api_key.strip()}"},
-                        timeout=httpx.Timeout(60.0),
+                        timeout=self._request_timeout,
                     )
                     time.sleep(0.5 * (2 ** attempt))
         except (httpx.HTTPError, ValueError) as exc:
