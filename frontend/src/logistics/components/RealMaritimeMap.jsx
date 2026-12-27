@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useMaritime, PORT_ANCHORAGES } from '../../context/MaritimeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -24,6 +25,10 @@ import {
   HelpCircle, BookOpen
 } from 'lucide-react';
 import RouteLegendModal from './shared/RouteLegendModal';
+
+// MapLibre 6 resolves its worker relative to its module by default. Vite
+// bundles that module into the app, so explicitly emit the worker as an asset.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 const escapeMapLabel = value => String(value ?? '').replace(/[&<>'"]/g, character => ({
   '&': '&amp;',
