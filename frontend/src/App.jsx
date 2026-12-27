@@ -69,7 +69,6 @@ import MasterLogisticsOverview from './logistics/pages/MasterLogisticsOverview';
 import SafetyCommandCenter from './passenger_safety/pages/SafetyCommandCenter';
 import LifeJacketCompliance from './passenger_safety/pages/LifeJacketDetection';
 import FireSmokeDetection from './passenger_safety/pages/FireSmokeDetection';
-import LocalVideoConnection from './passenger_safety/components/LocalVideoConnection';
 import EvacuationSimulation from './passenger_safety/pages/EvacuationSimulation';
 import IncidentHistory from './passenger_safety/pages/IncidentHistory';
 
@@ -107,9 +106,9 @@ function Workspace() {
                     {/* ── PASSENGER SAFETY INTELLIGENCE ROUTES ──────────────────────── */}
                     <Route path="/safety/command" element={allow(SAFETY_ROLES, <SafetyCommandCenter />)} />
                     <Route path="/safety/upload" element={<Navigate to="/safety/lifejacket" replace />} />
-                    <Route path="/safety/tracking" element={allow(SAFETY_ROLES, <LocalVideoConnection><LifeJacketCompliance /></LocalVideoConnection>)} />
-                    <Route path="/safety/lifejacket" element={allow(SAFETY_ROLES, <LocalVideoConnection><LifeJacketCompliance /></LocalVideoConnection>)} />
-                    <Route path="/safety/fire" element={allow(SAFETY_ROLES, <LocalVideoConnection><FireSmokeDetection /></LocalVideoConnection>)} />
+                    <Route path="/safety/tracking" element={allow(SAFETY_ROLES, <LifeJacketCompliance />)} />
+                    <Route path="/safety/lifejacket" element={allow(SAFETY_ROLES, <LifeJacketCompliance />)} />
+                    <Route path="/safety/fire" element={allow(SAFETY_ROLES, <FireSmokeDetection />)} />
                     <Route path="/safety/evacuation" element={allow(SAFETY_ROLES, <EvacuationSimulation />)} />
                     <Route path="/safety/inference" element={<Navigate to="/safety/lifejacket" replace />} />
                     <Route path="/safety/incidents" element={allow(SAFETY_ROLES, <IncidentHistory />)} />

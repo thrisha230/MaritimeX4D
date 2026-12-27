@@ -39,9 +39,9 @@ class Detection:
 
 
 class RoboflowDetectionAdapter:
-    """Adapter for the localhost-only native Roboflow Inference service."""
+    """Adapter for local or Roboflow Serverless Cloud inference."""
 
-    def __init__(self, *, api_url: str, api_key: str, model_id: str, confidence: float) -> None:
+    def __init__(self, *, api_url: str, api_key: str, model_id: str, confidence: float, inference_mode: str = "local") -> None:
         status = model_reference_status(model_id)
         if not status["available"]:
             raise DependencyUnavailableError(status["message"], details=status)
@@ -54,14 +54,18 @@ class RoboflowDetectionAdapter:
         self.model_id = model_id
         self.confidence = confidence
         parsed = urlparse(api_url)
-        if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+        self.hosted = inference_mode == "hosted"
+        if self.hosted:
+            if api_url.rstrip('/') != "https://serverless.roboflow.com":
+                raise DependencyUnavailableError("Hosted inference requires the official Roboflow Serverless Cloud endpoint")
+        elif inference_mode != "local" or parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
             raise DependencyUnavailableError(
                 "Passenger Safety is configured for local inference only; "
                 "ROBOFLOW_INFERENCE_URL must point to localhost",
                 details={"state": "LOCAL_INFERENCE_REQUIRED", "dependency": "roboflow"},
             )
         self.endpoint = f"{api_url.rstrip('/')}/{model_id}"
-        self._request_timeout = httpx.Timeout(600.0, connect=5.0)
+        self._request_timeout = httpx.Timeout(60.0 if self.hosted else 600.0, connect=10.0)
         self.client = httpx.Client(
             headers={"Authorization": f"Bearer {api_key.strip()}"},
             timeout=self._request_timeout,
@@ -112,10 +116,18 @@ class RoboflowDetectionAdapter:
                     response_detail = response.json().get("detail")
                 except (ValueError, AttributeError):
                     response_detail = response.text[:500]
-            message = "Local Roboflow inference request failed"
-            if isinstance(exc, httpx.ConnectError):
+            message = "Roboflow inference request failed"
+            if self.hosted and status_code in {401, 403}:
+                message = "Roboflow rejected the configured API key or model access."
+            elif self.hosted and status_code in {402, 429}:
+                message = "Roboflow inference credits or rate limit have been exhausted. Check your Roboflow account."
+            elif self.hosted and isinstance(exc, httpx.ReadTimeout):
+                message = "Roboflow hosted inference timed out. Retry with a shorter video."
+            elif self.hosted and status_code == 404:
+                message = "The configured Roboflow model was not found."
+            elif not self.hosted and isinstance(exc, httpx.ConnectError):
                 message = "Cannot connect to local Roboflow inference on port 9001. Start scripts/run_local_roboflow.py."
-            elif isinstance(exc, httpx.ReadTimeout):
+            elif not self.hosted and isinstance(exc, httpx.ReadTimeout):
                 message = "Local Roboflow inference timed out while loading or running the model."
             elif status_code == 403:
                 message = "Roboflow did not authorize the private model download or local deployment"
@@ -132,6 +144,8 @@ class RoboflowDetectionAdapter:
 
         if isinstance(result, list):
             result = result[0] if result else {}
+        if not isinstance(result, dict) or not isinstance(result.get("predictions"), list):
+            raise DependencyUnavailableError("Roboflow returned an invalid detection response")
         detections: list[Detection] = []
         for prediction in result.get("predictions", []):
             confidence = float(prediction.get("confidence", 0))

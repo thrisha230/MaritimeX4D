@@ -53,10 +53,16 @@ def test_bytetrack_keeps_id_across_frames_and_brief_gap():
     assert new_video_id == observed_ids[0]
 
 
-def test_roboflow_adapter_parses_combined_person_jacket_predictions():
+@pytest.mark.parametrize("api_url,inference_mode", [
+    ("http://127.0.0.1:9001", "local"),
+    ("https://serverless.roboflow.com", "hosted"),
+])
+def test_roboflow_adapter_parses_combined_person_jacket_predictions(api_url, inference_mode):
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.headers["Authorization"] == "Bearer backend-secret"
         assert request.url.params["confidence"] == "35"
+        assert "api_key" not in request.url.params
+        assert str(request.url).startswith(f"{api_url}/life-jacket/4?")
         return httpx.Response(200, json={
             "predictions": [{
                 "class": "person not wearing life jacket",
@@ -69,10 +75,11 @@ def test_roboflow_adapter_parses_combined_person_jacket_predictions():
         })
 
     adapter = RoboflowDetectionAdapter(
-        api_url="http://127.0.0.1:9001",
+        api_url=api_url,
         api_key="backend-secret",
         model_id="life-jacket/4",
         confidence=0.35,
+        inference_mode=inference_mode,
     )
     adapter.client.close()
     adapter.client = httpx.Client(
@@ -91,7 +98,7 @@ def test_roboflow_adapter_parses_combined_person_jacket_predictions():
     )]
 
 
-def test_roboflow_adapter_refuses_paid_cloud_endpoint():
+def test_roboflow_adapter_requires_explicit_hosted_mode():
     with pytest.raises(DependencyUnavailableError) as caught:
         RoboflowDetectionAdapter(
             api_url="https://serverless.roboflow.com",
@@ -100,3 +107,11 @@ def test_roboflow_adapter_refuses_paid_cloud_endpoint():
             confidence=0.35,
         )
     assert caught.value.details["state"] == "LOCAL_INFERENCE_REQUIRED"
+
+
+def test_hosted_roboflow_rejects_untrusted_endpoint():
+    with pytest.raises(DependencyUnavailableError):
+        RoboflowDetectionAdapter(
+            api_url="https://example.com", api_key="backend-secret",
+            model_id="life-jacket/4", confidence=0.35, inference_mode="hosted",
+        )

@@ -61,25 +61,32 @@ def health() -> dict:
 def models(_: User = Depends(read)) -> dict:
     import httpx as _httpx
     settings = get_settings()
-    # Check if local Roboflow service is reachable
-    roboflow_status = "unknown"
-    try:
-        resp = _httpx.get(f"{settings.roboflow_inference_url}/health", timeout=1.5)
-        roboflow_status = "running" if resp.is_success else "unreachable"
-    except Exception:
-        roboflow_status = "not_running"
+    hosted = settings.roboflow_inference_mode == "hosted"
+    life_status = model_reference_status(settings.life_jacket_model_id)
+    fire_status = model_reference_status(settings.fire_smoke_model_id)
+    if hosted:
+        configured = (
+            settings.roboflow_inference_url.rstrip('/') == "https://serverless.roboflow.com"
+            and bool(settings.roboflow_api_key.strip())
+            and life_status["available"] and fire_status["available"]
+        )
+        roboflow_status = "configured" if configured else "not_configured"
+        notice = None if configured else "Roboflow hosted inference requires the official endpoint, API keys and model IDs."
+    else:
+        try:
+            resp = _httpx.get(f"{settings.roboflow_inference_url}/health", timeout=1.5)
+            roboflow_status = "running" if resp.is_success else "unreachable"
+        except Exception:
+            roboflow_status = "not_running"
+        notice = None if roboflow_status == "running" else "Local Roboflow inference is unavailable on port 9001."
     return {
-        "life_jacket": model_reference_status(settings.life_jacket_model_id),
-        "fire_smoke": model_reference_status(settings.fire_smoke_model_id),
+        "life_jacket": life_status,
+        "fire_smoke": fire_status,
         "inference_url": settings.roboflow_inference_url,
+        "inference_mode": settings.roboflow_inference_mode,
         "inference_service_status": roboflow_status,
-        "inference_service_notice": (
-            None if roboflow_status == "running"
-            else "Local Roboflow inference service is not running on port 9001. "
-                 "Start it with: python scripts/run_local_roboflow.py  —  "
-                 "Image detection endpoints return demo data until it starts."
-        ),
-        "demo_mode": roboflow_status != "running",
+        "inference_service_notice": notice,
+        "demo_mode": False,
         "credentials_exposed": False,
     }
 
@@ -164,7 +171,7 @@ def life_jacket_events(limit: int = Query(default=100, ge=1, le=500), db: Sessio
     "/videos",
     status_code=status.HTTP_202_ACCEPTED,
     summary="Upload and process a passenger-safety video",
-    description="Queues an MP4, AVI, or MOV for local life-jacket inference, tracking, and annotated-video generation.",
+    description="Queues an MP4, AVI, or MOV for Roboflow inference and annotated-video generation.",
 )
 @router.post("/videos/upload", status_code=status.HTTP_202_ACCEPTED, include_in_schema=False)
 async def upload_video(
@@ -208,6 +215,7 @@ async def upload_video(
         uploaded_by=user.username, camera_code=camera_code.strip() if camera_code else None,
         model_status={
             "task_type": task_type,
+            "inference_mode": settings.roboflow_inference_mode,
             "life_jacket": model_reference_status(settings.life_jacket_model_id),
             "fire_smoke": model_reference_status(settings.fire_smoke_model_id),
         },

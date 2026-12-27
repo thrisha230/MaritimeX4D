@@ -158,6 +158,7 @@ def process_video_job(
             fire_status = model_reference_status(settings.fire_smoke_model_id)
             video.model_status = {
                 "task_type": task_type,
+                "inference_mode": settings.roboflow_inference_mode,
                 "life_jacket": life_status,
                 "fire_smoke": fire_status,
             }
@@ -169,6 +170,7 @@ def process_video_job(
                         api_url=settings.roboflow_inference_url, api_key=settings.roboflow_api_key,
                         model_id=settings.life_jacket_model_id,
                         confidence=settings.passenger_safety_detection_confidence,
+                        inference_mode=settings.roboflow_inference_mode,
                     )
                 except Exception as exc:
                     # Local Roboflow service is not running — mark job as unavailable
@@ -178,13 +180,9 @@ def process_video_job(
                     if video is not None:
                         video.status = "UNAVAILABLE"
                         video.completed_at = utcnow()
-                        video.error_message = (
-                            "Local Roboflow inference service is not running. "
-                            "Start it with: python scripts/run_local_roboflow.py"
-                            f" (Original error: {exc})"
-                        )
+                        video.error_message = str(exc) if isinstance(exc, DomainError) else "Roboflow detector initialization failed"
                         db.commit()
-                    logger.warning("Local Roboflow service unavailable for video %s: %s", video_id, exc)
+                    logger.warning("Roboflow detector unavailable for video %s", video_id)
                     return
             if task_type == "fire_smoke":
                 try:
@@ -193,6 +191,7 @@ def process_video_job(
                         api_key=settings.roboflow_fire_smoke_api_key or settings.roboflow_api_key,
                         model_id=settings.fire_smoke_model_id,
                         confidence=settings.passenger_safety_detection_confidence,
+                        inference_mode=settings.roboflow_inference_mode,
                     )
                 except Exception as exc:
                     db.rollback()
@@ -200,13 +199,9 @@ def process_video_job(
                     if video is not None:
                         video.status = "UNAVAILABLE"
                         video.completed_at = utcnow()
-                        video.error_message = (
-                            "Local Roboflow inference service is not running. "
-                            "Start it with: python scripts/run_local_roboflow.py"
-                            f" (Original error: {exc})"
-                        )
+                        video.error_message = str(exc) if isinstance(exc, DomainError) else "Roboflow detector initialization failed"
                         db.commit()
-                    logger.warning("Local Roboflow service unavailable for video %s: %s", video_id, exc)
+                    logger.warning("Roboflow detector unavailable for video %s", video_id)
                     return
 
             try:
@@ -239,7 +234,7 @@ def process_video_job(
             tracker = PersonTracker(
                 activation_threshold=settings.passenger_safety_track_activation_threshold,
                 lost_track_buffer=settings.passenger_safety_lost_track_buffer, frame_rate=fps,
-            )
+            ) if task_type == "life_jacket" else None
             jacket_smoother = JacketStatusSmoother(
                 window_size=settings.life_jacket_smoothing_window,
                 min_observations=settings.life_jacket_smoothing_min_observations,
@@ -292,7 +287,7 @@ def process_video_job(
                         detection for detection in life_detections
                         if _life_jacket_status(detection.class_name, settings) in {"WEARING", "NOT_WEARING"}
                     ]
-                    tracked = tracker.update(life_detections)
+                    tracked = tracker.update(life_detections) if tracker is not None else []
                     active_life_annotations = []
                     for detection, track_id in tracked:
                         observed_status = _life_jacket_status(detection.class_name, settings)
