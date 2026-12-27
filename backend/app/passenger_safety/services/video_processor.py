@@ -165,44 +165,20 @@ def process_video_job(
             db.commit()
 
             if task_type == "life_jacket":
-                try:
-                    life_detector = detector_factory(
-                        api_url=settings.roboflow_inference_url, api_key=settings.roboflow_api_key,
-                        model_id=settings.life_jacket_model_id,
-                        confidence=settings.passenger_safety_detection_confidence,
-                        inference_mode=settings.roboflow_inference_mode,
-                    )
-                except Exception as exc:
-                    # Local Roboflow service is not running — mark job as unavailable
-                    # rather than failing hard, so the video record is still accessible.
-                    db.rollback()
-                    video = db.get(SafetyVideo, video_id)
-                    if video is not None:
-                        video.status = "UNAVAILABLE"
-                        video.completed_at = utcnow()
-                        video.error_message = str(exc) if isinstance(exc, DomainError) else "Roboflow detector initialization failed"
-                        db.commit()
-                    logger.warning("Roboflow detector unavailable for video %s", video_id)
-                    return
+                life_detector = detector_factory(
+                    api_url=settings.roboflow_inference_url, api_key=settings.roboflow_api_key,
+                    model_id=settings.life_jacket_model_id,
+                    confidence=settings.passenger_safety_detection_confidence,
+                    inference_mode=settings.roboflow_inference_mode,
+                )
             if task_type == "fire_smoke":
-                try:
-                    fire_detector = detector_factory(
-                        api_url=settings.roboflow_inference_url,
-                        api_key=settings.roboflow_fire_smoke_api_key or settings.roboflow_api_key,
-                        model_id=settings.fire_smoke_model_id,
-                        confidence=settings.passenger_safety_detection_confidence,
-                        inference_mode=settings.roboflow_inference_mode,
-                    )
-                except Exception as exc:
-                    db.rollback()
-                    video = db.get(SafetyVideo, video_id)
-                    if video is not None:
-                        video.status = "UNAVAILABLE"
-                        video.completed_at = utcnow()
-                        video.error_message = str(exc) if isinstance(exc, DomainError) else "Roboflow detector initialization failed"
-                        db.commit()
-                    logger.warning("Roboflow detector unavailable for video %s", video_id)
-                    return
+                fire_detector = detector_factory(
+                    api_url=settings.roboflow_inference_url,
+                    api_key=settings.roboflow_fire_smoke_api_key or settings.roboflow_api_key,
+                    model_id=settings.fire_smoke_model_id,
+                    confidence=settings.passenger_safety_detection_confidence,
+                    inference_mode=settings.roboflow_inference_mode,
+                )
 
             try:
                 import cv2
